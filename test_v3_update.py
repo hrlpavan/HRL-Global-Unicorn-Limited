@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal runnable integrity check for HRL International Version 3.0 rollout."""
+"""Minimal runnable integrity check for HRL International Version 5.0 rollout."""
 
 import os
 import re
@@ -35,10 +35,11 @@ def main():
         if rel:
             assert os.path.exists(os.path.join(BASE_DIR, rel)), f"Missing local target: {rel}"
 
-    # 4. Symmetrical placing counts & Version 3.0 anchors
-    assert "Version 3.0" in html and "id=\"hardware-silicon\"" in html and "id=\"v3-systems\"" in html
+    # 4. Symmetrical placing counts & Version 5.0 anchors
+    assert "Version 5.0" in html and "id=\"hardware-silicon\"" in html and "id=\"v3-systems\"" in html
     assert html.count('class="directorate-card"') == 16, "directorate-grid should contain 16 cards (4x4)"
-    assert html.count('class="crypto-product-card') == 37, "crypto grid should contain 37 cards (1 wide + 36)"
+    assert html.count('class="crypto-product-card') == 0, "index.html should link to separate crypto-console.html instead of inline cards"
+    assert "crypto-console.html" in html, "index.html #crypto-console gateway must link to crypto-console.html"
     assert html.count('class="mr-card"') == 6, "mr-cards-grid should contain 6 cards (3x2)"
 
     hw_sec = html.split('id="hardware-silicon"')[1].split("</section>")[0]
@@ -61,16 +62,21 @@ def main():
     style_block = html.split("<style>")[1].split("</style>")[0]
     assert style_block.count("{") == style_block.count("}"), "Unbalanced CSS braces in <style>"
 
-    # 7. Updated metrics & sitemap lastmod
+    # 7. Updated metrics, connected platforms & sitemap lastmod
     achievements_sec = html.split('id="achievements"')[1].split("</section>")[0]
-    assert "52+" not in achievements_sec and "77+" in achievements_sec
-    assert "6,149+" in html and "Agensi Store (38 Skills Live)" in html
+    assert "52+" not in achievements_sec and "77+" not in achievements_sec and "101+" not in achievements_sec and "124+" in achievements_sec
+    assert "11,371+" in html and "Agensi Store (38 Skills Live)" in html
+    assert "contra.com/hrl_internationalprivat_g5lglh07/work" in html and "fiverr.com/hrlpavan" in html
+
+    with open(os.path.join(BASE_DIR, "crypto-console.html"), encoding="utf-8") as f:
+        cc = f.read()
+    assert cc.count('class="crypto-product-card') == 37, "crypto-console.html should contain 37 product cards"
 
     with open(SITEMAP_PATH, encoding="utf-8") as f:
         sitemap = f.read()
-    assert "<lastmod>2026-11-15</lastmod>" in sitemap
+    assert "<lastmod>2026-12-28</lastmod>" in sitemap
 
-    print("[PASS] HRL International Version 3.0 rollout verified (structure, symmetry, USD pricing, assets, 0 emojis).")
+    print("[PASS] HRL International Version 5.0 rollout verified (structure, symmetry, USD pricing, assets, 124+ repos, 0 emojis).")
 
 
 if __name__ == "__main__":

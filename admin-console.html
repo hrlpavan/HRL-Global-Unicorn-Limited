@@ -630,7 +630,7 @@
         Initialize Executive Admin Credentials
       </h2>
       <p id="auth-gate-desc" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 22px; line-height: 1.55;">
-        Create your administrator email and master password. Credentials are hashed with 5,000-round SHA-256 and locked in the database so only you can open this console—even if the page link is shared.
+        Create your administrator email and master password. Credentials are hashed with 5,000-round SHA-256 and locked in the database so only you can open this console, even if the page link is shared.
       </p>
 
       <form id="auth-gate-form" onsubmit="handleAuthVaultSubmit(event)" autocomplete="off">
@@ -1329,7 +1329,7 @@
       const first = lead.name.split(" ")[0];
       const mode = document.getElementById("pitch-mode-select").value;
       if (mode === "high_ticket") {
-        return `Hi ${first}, saw your ${lead.city} luxury listings. We engineered RealtyCraft AI for ${lead.city} brokerages and top producers—turns property specs into HUD Fair Housing-safe MLS descriptions + 15s Reel scripts in 5 seconds. We offer a $39 Solo license, a $299/mo custom-branded Brokerage White-Label portal (25 seats), or a $997 Done-For-You VIP setup. Mind if I send over the private preview link?`;
+        return `Hi ${first}, saw your ${lead.city} luxury listings. We engineered RealtyCraft AI for ${lead.city} brokerages and top producers, turns property specs into HUD Fair Housing-safe MLS descriptions + 15s Reel scripts in 5 seconds. We offer a $39 Solo license, a $299/mo custom-branded Brokerage White-Label portal (25 seats), or a $997 Done-For-You VIP setup. Mind if I send over the private preview link?`;
       }
       return `Hi ${first}, saw your ${lead.city} listings on IG. I built a fast AI tool (RealtyCraft AI) for ${lead.city} agents that turns property specs into Fair Housing-safe MLS descriptions + 15s Reel walkthrough scripts in 5 seconds. Mind if I drop the link here so you can test it on your next listing?`;
     }
