@@ -10,8 +10,8 @@
   <!-- Primary SEO Meta Tags -->
   <title>Valrend Sovereign AI Console (v10.1.12) | HRL International Pvt. Ltd.</title>
   <meta name="title" content="Valrend Sovereign AI Console (v10.1.12) | HRL International Pvt. Ltd." />
-  <meta name="description" content="Valrend (bverify Core) v10.1.12 Sovereign AI Agent Security &amp; Deep-Math Token Engine by HRL International Pvt. Ltd. 18 branches of mathematics, 18.70 ns/frame C++20 L1/SWAR core, -88.3% live OS-pipe token reduction, eBPF-LSM kernel isolation, and 12/12 PROVEN_TRUE stages." />
-  <meta name="keywords" content="Valrend, bverify, HRL International, Pavan Kumar Sadashiv, hrlpavan, AI Agent Security, MCP Proxy, eBPF-LSM, C++20 L1 Quotient Table, Knaster-Tarski, KLT Reverse Water-Filling, RFC-VALREND-001, Token Compression" />
+  <meta name="description" content="Valrend (bverify Core) v10.1.12 Sovereign AI Agent Security &amp; Deep-Math Token Engine by HRL International Pvt. Ltd. 18.70 ns/frame C++20 L1/SWAR core, -88.3% live OS-pipe token reduction, 18 branches of math, and 12/12 PROVEN_TRUE stages." />
+  <meta name="keywords" content="Valrend, bverify, HRL International, Pavan Kumar Sadashiv, hrlpavan, AI Agent Security, MCP Proxy, eBPF-LSM, C++20, RFC-VALREND-001" />
   <meta name="author" content="Pavan Kumar Sadashiv (hrlpavan)" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://hrlpavan.github.io/hrl-international-website-/valrend-console.html" />
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hrlpavan.github.io/hrl-international-website-/valrend-console.html" />
   <meta property="og:title" content="Valrend Sovereign AI Console (v10.1.12) | HRL International" />
-  <meta property="og:description" content="18-branch deep-math AI agent security &amp; token optimization engine. 18.70 ns/frame Apple Silicon C++20 core, -88.3% live OS-pipe tokens, 12/12 stages PROVEN_TRUE." />
+  <meta property="og:description" content="18.70 ns/frame Apple Silicon C++20 core, -88.3% live OS-pipe tokens, 18 branches of math, 12/12 stages PROVEN_TRUE." />
   <meta property="og:image" content="https://hrlpavan.github.io/hrl-international-website-/assets/brands/valrend-eagle.png" />
   <meta property="og:site_name" content="HRL International Private Limited" />
 
@@ -29,7 +29,6 @@
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/sf-pro-display" />
 
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,21 +57,14 @@
 
   <style>
     :root {
-      --bg-page: #ffffff;
-      --bg-surface: #fbfbfd;
-      --bg-subtle: #f5f5f7;
-      --bg-card: #ffffff;
-      --border-subtle: rgba(0, 0, 0, 0.08);
-      --border-hover: rgba(0, 113, 227, 0.3);
-      --hrl-red: #d1002d;
-      --valrend-blue: #0071e3;
-      --valrend-emerald: #059669;
-      --valrend-amber: #b45309;
-      --valrend-purple: #7c3aed;
-      --text-main: #1d1d1f;
-      --text-secondary: #515154;
-      --text-muted: #6e6e73;
-      --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --apple-bg: #ffffff;
+      --apple-surface: #f5f5f7;
+      --apple-text: #1d1d1f;
+      --apple-muted: #6e6e73;
+      --apple-blue: #0071e3;
+      --apple-green: #16a34a;
+      --apple-border: rgba(0, 0, 0, 0.08);
+      --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
@@ -83,896 +75,698 @@
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: var(--font-display);
+      background: var(--apple-bg);
+      color: var(--apple-text);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      line-height: 1.5;
+      line-height: 1.47;
       overflow-x: hidden;
     }
 
-    /* Top Corporate Ribbon */
-    .top-ribbon {
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 8px 20px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Sticky Navigation Bar */
-    .console-nav {
+    /* Apple Global-Style Minimal Nav */
+    .apple-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
+      height: 52px;
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 24px;
+      border-bottom: 1px solid var(--apple-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
     }
-    .console-nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
+    .apple-nav-inner {
+      width: 100%;
+      max-width: 1040px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
     .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
-      color: var(--text-main);
     }
     .nav-brand img.eagle {
-      height: 28px;
+      height: 22px;
       width: auto;
       display: block;
     }
     .nav-brand img.wordmark {
-      height: 18px;
+      height: 15px;
       width: auto;
       display: block;
     }
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 22px;
     }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 600;
+    .nav-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-text);
       text-decoration: none;
-      transition: all 0.2s ease;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
     }
-    .nav-pill:hover {
-      background: #e8e8ed;
-      border-color: rgba(0, 0, 0, 0.16);
+    .nav-link:hover {
+      opacity: 1;
     }
-    .nav-pill.primary {
-      background: var(--valrend-blue);
-      border-color: var(--valrend-blue);
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 600;
       color: #ffffff;
+      background: var(--apple-blue);
+      padding: 6px 14px;
+      border-radius: 980px;
+      text-decoration: none;
+      transition: background 0.2s ease;
     }
-    .nav-pill.primary:hover {
+    .nav-cta:hover {
       background: #0062c4;
     }
 
-    /* Main Container */
-    .console-wrap {
-      max-width: 1240px;
+    /* Apple Hero */
+    .hero-band {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 48px 20px 88px;
-    }
-
-    /* Hero */
-    .valrend-hero {
+      padding: 72px 22px 56px;
       text-align: center;
-      margin-bottom: 44px;
     }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: rgba(5, 150, 105, 0.09);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      color: var(--valrend-emerald);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: #10B981;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-    }
-    .hero-title {
-      font-size: clamp(34px, 6vw, 56px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin-bottom: 16px;
-      color: var(--text-main);
-    }
-    .hero-title span.accent {
-      color: var(--valrend-blue);
-    }
-    .hero-sub {
-      font-size: clamp(15px, 2.2vw, 18px);
-      color: var(--text-secondary);
-      max-width: 820px;
-      margin: 0 auto 28px;
-      line-height: 1.55;
-    }
-
-    /* 4-Column Titanium KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 22px;
-      text-align: left;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
-      border-color: var(--border-hover);
-    }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-    .kpi-value {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .kpi-sub {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 40px;
-    }
-    .filter-btn {
-      padding: 9px 18px;
-      border-radius: 9999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
+    .hero-eyebrow {
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      color: var(--apple-blue);
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
     }
-    .filter-btn:hover {
-      background: #e8e8ed;
-      color: var(--text-main);
+    .hero-title {
+      font-size: clamp(38px, 6.5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: var(--apple-text);
+      margin-bottom: 16px;
     }
-    .filter-btn.active {
-      background: var(--text-main);
-      color: #ffffff;
-      border-color: var(--text-main);
+    .hero-sub {
+      font-size: clamp(17px, 2.4vw, 21px);
+      font-weight: 400;
+      color: var(--apple-muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
     }
 
-    /* Section Panels */
-    .console-panel {
-      margin-bottom: 48px;
+    /* Minimal Apple Hero Metrics */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      background: var(--apple-surface);
+      border-radius: 24px;
     }
-    .console-panel.hidden {
-      display: none;
+    @media (max-width: 720px) {
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .nav-menu .nav-link.hide-sm { display: none; }
     }
-    .panel-header {
+    .metric-item {
+      text-align: center;
+    }
+    .metric-num {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--apple-text);
+      line-height: 1.1;
+    }
+    .metric-lbl {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--apple-muted);
+      margin-top: 4px;
+    }
+
+    /* Alternating Apple Sections */
+    .band-surface {
+      background: var(--apple-surface);
+      padding: 72px 22px;
+    }
+    .band-white {
+      background: var(--apple-bg);
+      padding: 72px 22px;
+    }
+    .band-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .panel-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--valrend-blue);
-      margin-bottom: 4px;
-    }
-    .panel-title {
-      font-size: clamp(22px, 3.2vw, 28px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-    .panel-tag {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--valrend-emerald);
-      background: rgba(5, 150, 105, 0.08);
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      padding: 5px 12px;
-      border-radius: 9999px;
-    }
-
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
+      margin-bottom: 32px;
     }
-    .module-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .module-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-      border-color: var(--border-hover);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--valrend-blue);
-      background: rgba(0, 113, 227, 0.08);
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-    .card-status {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--valrend-emerald);
-      background: rgba(5, 150, 105, 0.09);
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.015em;
-      margin-bottom: 6px;
-    }
-    .card-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-    .card-formula {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-main);
-      background: var(--bg-subtle);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      border-radius: 10px;
-      padding: 9px 12px;
-      overflow-x: auto;
-    }
-
-    /* Tables */
-    .table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      overflow-x: auto;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    }
-    table.console-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      text-align: left;
-    }
-    table.console-table th {
-      padding: 14px 18px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-    }
-    table.console-table td {
-      padding: 13px 18px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-      color: var(--text-secondary);
-    }
-    table.console-table tr:last-child td {
-      border-bottom: none;
-    }
-    table.console-table tr:hover td {
-      background: var(--bg-surface);
-    }
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--text-main);
-    }
-    .cut-pill {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--valrend-emerald);
-      background: rgba(5, 150, 105, 0.1);
-      padding: 3px 10px;
-      border-radius: 9999px;
-    }
-
-    /* Mode Switcher */
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9999px;
-      padding: 4px;
-      gap: 4px;
-    }
-    .mode-btn {
-      padding: 6px 14px;
-      border-radius: 9999px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
+    .section-eyebrow {
       font-size: 12px;
       font-weight: 600;
+      color: var(--apple-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--apple-text);
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--apple-muted);
+      max-width: 560px;
+      margin-top: 8px;
+    }
+
+    /* Apple Segmented Control */
+    .segmented-control {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 3px;
+      border-radius: 980px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 980px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--apple-muted);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--apple-text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Graph Card */
+    .graph-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
+    .band-white .graph-card {
+      background: var(--apple-surface);
+      box-shadow: none;
+    }
+
+    /* Horizontal Animated Bar Graph (Frontier Models) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 125px;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    .bar-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--apple-text);
+    }
+    .bar-label span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--apple-muted);
+    }
+    .bar-track {
+      height: 12px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: 980px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 980px;
+      background: linear-gradient(90deg, #0071e3, #34d399);
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bar-fill.baseline {
+      background: #d2d2d7;
+    }
+    .bar-stat {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--apple-text);
+    }
+    .bar-stat em {
+      font-style: normal;
+      color: var(--apple-green);
+      margin-left: 6px;
+      font-size: 11.5px;
+    }
+
+    /* Two-Column Minimal Graph Grid */
+    .graph-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* Token Compression Bar Graph */
+    .token-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .token-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .token-cut {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--apple-blue);
+    }
+    .dual-track {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .track-line {
+      height: 8px;
+      border-radius: 980px;
+      background: rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    .track-raw {
+      height: 100%;
+      background: #c7c7cc;
+      border-radius: 980px;
+    }
+    .track-valrend {
+      height: 100%;
+      background: var(--apple-blue);
+      border-radius: 980px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* SVG Latency Curve Graph */
+    .svg-graph-wrap {
+      width: 100%;
+      margin-top: 10px;
+    }
+    .svg-graph-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .latency-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .lat-pill {
+      padding: 5px 11px;
+      border-radius: 980px;
+      background: #ffffff;
+      border: 1px solid var(--apple-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--apple-muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .mode-btn.active {
-      background: var(--valrend-blue);
+    .lat-pill.active {
+      background: var(--apple-text);
       color: #ffffff;
+      border-color: var(--apple-text);
+    }
+    .lat-readout {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--apple-text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Footer */
-    .console-footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-subtle);
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12.5px;
+    /* Minimal 3-Column Bento Summary */
+    .minimal-bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
     }
-    .console-footer a {
-      color: var(--valrend-blue);
+    .bento-tile {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+    }
+    .bento-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--apple-blue);
+      margin-bottom: 8px;
+    }
+    .bento-tile h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .bento-tile p {
+      font-size: 14px;
+      color: var(--apple-muted);
+      line-height: 1.5;
+    }
+
+    /* Minimal Apple Footer */
+    .apple-footer {
+      background: var(--apple-bg);
+      border-top: 1px solid var(--apple-border);
+      padding: 28px 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--apple-muted);
+    }
+    .apple-footer a {
+      color: var(--apple-blue);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Corporate Ribbon -->
-  <div class="top-ribbon">
-    <span>HRL International Private Limited &middot; Valrend Sovereign Sector</span>
-    <span>bverify Core v10.1.12 &middot; Patent Pending (India CRI Section 3(k))</span>
-  </div>
-
-  <!-- Sticky Navigation Bar -->
-  <nav class="console-nav" aria-label="Valrend Console Navigation">
-    <div class="console-nav-inner">
+  <!-- Minimal Apple Navigation -->
+  <nav class="apple-nav" aria-label="Valrend Navigation">
+    <div class="apple-nav-inner">
       <a href="index.html" class="nav-brand">
         <img src="assets/brands/valrend-eagle.png" alt="Valrend Eagle" class="eagle" />
         <img src="assets/brands/brand-valrend.png" alt="Valrend" class="wordmark" />
       </a>
-      <div class="nav-links">
-        <a href="index.html" class="nav-pill">&larr; Main Portal</a>
-        <a href="crypto-console.html" class="nav-pill">Crypto AI Console</a>
-        <a href="hrlpavan.html" class="nav-pill">Founder Graph</a>
-        <a href="mailto:hrlinternationalprivatelimited@gmail.com?subject=Valrend%20Enterprise%20Deployment%20Inquiry" class="nav-pill primary">Enterprise Licensing &rarr;</a>
+      <div class="nav-menu">
+        <a href="index.html" class="nav-link">HRL Portal</a>
+        <a href="#frontier-graph" class="nav-link hide-sm">Cost Graph</a>
+        <a href="#compression-graph" class="nav-link hide-sm">Telemetry</a>
+        <a href="#architecture" class="nav-link hide-sm">Architecture</a>
+        <a href="crypto-console.html" class="nav-link hide-sm">Crypto Console</a>
+        <a href="mailto:hrlinternationalprivatelimited@gmail.com?subject=Valrend%20Enterprise%20Inquiry" class="nav-cta">Deploy</a>
       </div>
     </div>
   </nav>
 
-  <main class="console-wrap">
+  <!-- Minimal Hero -->
+  <section class="hero-band">
+    <div class="hero-eyebrow">Valrend &middot; bverify Core v10.1.12</div>
+    <h1 class="hero-title">Sovereign AI Security.<br/>Zero Token Waste.</h1>
+    <p class="hero-sub">
+      Deterministic safety and 18-branch mathematical compression for MCP, A2A, and GPU inference. Verified across 12 engineering stages.
+    </p>
 
-    <!-- Hero -->
-    <section class="valrend-hero">
-      <div class="hero-badge">
-        <span class="hero-dot"></span>
-        <span>Valrend Sovereign Console &middot; v1.0 to v10.1.12 PROVEN_TRUE</span>
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <div class="metric-num">18.70 ns</div>
+        <div class="metric-lbl">C++20 Silicon Core</div>
       </div>
-      <h1 class="hero-title">
-        Valrend <span class="accent">Sovereign AI Security</span><br/>&amp; Deep-Math Token Engine.
-      </h1>
-      <p class="hero-sub">
-        Transparent Wire Mode for closed frontier APIs and GPU Engine Mode for open weights. Eliminates uncontrolled MCP token inflation, prompt-injection exfiltration, and probabilistic LLM-as-a-Judge latency with 18 branches of formal mathematics and native Apple Silicon / eBPF-LSM enforcement.
-      </p>
-
-      <!-- 4-Column Titanium KPI Strip -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Native C++20 Silicon Core</div>
-          <div class="kpi-value" style="color: #059669;">18.70 ns</div>
-          <div class="kpi-sub">53.47M frames/sec &middot; 160B L1 Quotient Table</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Live OS-Pipe Token Cut</div>
-          <div class="kpi-value" style="color: #0071e3;">-88.3%</div>
-          <div class="kpi-sub">15,712 &rarr; 1,845 tokens (Progressive + @AST_SKELETON)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Formal Math &amp; Control</div>
-          <div class="kpi-value" style="color: #7c3aed;">18 Branches</div>
-          <div class="kpi-sub">Knaster-Tarski k=&infin;, Sheaf H1, KLT, HJB, CBF-QP</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Engineering Roadmap</div>
-          <div class="kpi-value" style="color: #b45309;">12 / 12</div>
-          <div class="kpi-sub">v10.1.1 to v10.1.12 Verified PROVEN_TRUE</div>
-        </div>
+      <div class="metric-item">
+        <div class="metric-num">-88.3%</div>
+        <div class="metric-lbl">Live OS-Pipe Tokens</div>
       </div>
-
-      <!-- Interactive Category Filter Tabs -->
-      <div class="filter-bar" role="tablist" aria-label="Valrend Console Sections">
-        <button class="filter-btn active" onclick="filterConsole('all', this)">All Console Modules</button>
-        <button class="filter-btn" onclick="filterConsole('benchmarks', this)">Frontier Benchmarks</button>
-        <button class="filter-btn" onclick="filterConsole('math', this)">18-Branch Math</button>
-        <button class="filter-btn" onclick="filterConsole('roadmap', this)">v10.1.1 - v10.1.12 Proofs</button>
-        <button class="filter-btn" onclick="filterConsole('protocol', this)">RFC-VALREND-001 &amp; IP</button>
+      <div class="metric-item">
+        <div class="metric-num">18</div>
+        <div class="metric-lbl">Math Branches</div>
       </div>
-    </section>
+      <div class="metric-item">
+        <div class="metric-num">12 / 12</div>
+        <div class="metric-lbl">Stages PROVEN_TRUE</div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Panel 1: Frontier Model Benchmarks & Dual-Mode Architecture -->
-    <section class="console-panel" data-category="benchmarks">
-      <div class="panel-header">
+  <!-- Graph 1: Frontier Model Cost Comparison -->
+  <section class="band-surface" id="frontier-graph">
+    <div class="band-inner">
+      <div class="section-head">
         <div>
-          <div class="panel-eyebrow">Dual-Mode Telemetry &middot; Measured &amp; Modeled</div>
-          <h2 class="panel-title">9 Frontier Models &amp; Live OS-Pipe Benchmarks</h2>
+          <div class="section-eyebrow">Enterprise Cost Graph</div>
+          <h2 class="section-title">Up to 99.7% lower spend.</h2>
+          <p class="section-desc">Monthly modeled cost across 10,000 heavy 20-step agent sessions.</p>
         </div>
-        <div class="mode-switch" role="group" aria-label="Benchmark View Mode">
-          <button class="mode-btn active" onclick="setBenchMode('wire', this)">Wire Mode (Closed APIs)</button>
-          <button class="mode-btn" onclick="setBenchMode('full', this)">Engine Mode (Full Cut)</button>
+        <div class="segmented-control" role="tablist" aria-label="Cost Graph Mode">
+          <button class="seg-btn active" onclick="renderFrontierGraph('wire', this)">Wire Mode</button>
+          <button class="seg-btn" onclick="renderFrontierGraph('full', this)">Engine Mode</button>
+          <button class="seg-btn" onclick="renderFrontierGraph('base', this)">Unprotected Base</button>
         </div>
       </div>
 
-      <div class="table-wrap" style="margin-bottom: 20px;">
-        <table class="console-table">
-          <thead>
-            <tr>
-              <th>Frontier Model</th>
-              <th>Weights</th>
-              <th>Cached Base (10k/mo)</th>
-              <th>v5.10 Pure</th>
-              <th id="benchTargetHeader">Valrend Wire</th>
-              <th id="benchCutHeader">Wire Cost Cut</th>
-            </tr>
-          </thead>
-          <tbody id="frontierBenchBody">
-            <tr>
-              <td><strong>Claude Fable 5.2</strong></td>
-              <td>Closed</td>
-              <td class="mono">$103,215</td>
-              <td class="mono">$3,402</td>
-              <td class="mono bench-val" data-wire="$2,033" data-full="$321"><strong>$2,033</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.0%" data-full="-99.7%">-98.0%</span></td>
-            </tr>
-            <tr>
-              <td><strong>GPT-6.3 Astra</strong></td>
-              <td>Closed</td>
-              <td class="mono">$67,990</td>
-              <td class="mono">$2,003</td>
-              <td class="mono bench-val" data-wire="$1,188" data-full="$194"><strong>$1,188</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Gemini 4 Neon</strong></td>
-              <td>Closed</td>
-              <td class="mono">$47,593</td>
-              <td class="mono">$1,402</td>
-              <td class="mono bench-val" data-wire="$831" data-full="$141"><strong>$831</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Grok 4.6</strong></td>
-              <td>Closed</td>
-              <td class="mono">$40,794</td>
-              <td class="mono">$1,202</td>
-              <td class="mono bench-val" data-wire="$712" data-full="$123"><strong>$712</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Kimi K3</strong></td>
-              <td>Open</td>
-              <td class="mono">$16,318</td>
-              <td class="mono">$481</td>
-              <td class="mono bench-val" data-wire="$285" data-full="$57"><strong>$285</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Qwen3.8-Max</strong></td>
-              <td>Open</td>
-              <td class="mono">$10,878</td>
-              <td class="mono">$321</td>
-              <td class="mono bench-val" data-wire="$190" data-full="$38"><strong>$190</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Muse Spark 1.3</strong></td>
-              <td>Closed</td>
-              <td class="mono">$9,519</td>
-              <td class="mono">$280</td>
-              <td class="mono bench-val" data-wire="$166" data-full="$41"><strong>$166</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.6%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>DeepSeek-V4-Pro</strong></td>
-              <td>Open</td>
-              <td class="mono">$8,159</td>
-              <td class="mono">$240</td>
-              <td class="mono bench-val" data-wire="$142" data-full="$29"><strong>$142</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-            <tr>
-              <td><strong>Mistral 5 Flash</strong></td>
-              <td>Open</td>
-              <td class="mono">$5,439</td>
-              <td class="mono">$160</td>
-              <td class="mono bench-val" data-wire="$95" data-full="$19"><strong>$95</strong></td>
-              <td><span class="cut-pill bench-cut" data-wire="-98.3%" data-full="-99.7%">-98.3%</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="graph-card">
+        <div class="bar-chart" id="frontierBarChart"></div>
       </div>
+    </div>
+  </section>
 
-      <div class="cards-grid">
-        <div class="module-card">
-          <div>
-            <div class="card-top">
-              <span class="card-code">LIVE OS PIPE</span>
-              <span class="card-status">7/7 SUITES PASS</span>
-            </div>
-            <h3 class="card-title">Progressive Schema &amp; @AST_SKELETON</h3>
-            <p class="card-desc">Strips 90.0% of MCP tools/list bloat (4,003 &rarr; 400 tokens) and 94.3% of first-read source files (2,704 &rarr; 153 tokens) with on-demand local hydration.</p>
-          </div>
-          <div class="card-formula">Session Total: 15,712 &rarr; 1,845 tokens (-88.3%) | Blocks: 4/4</div>
-        </div>
-        <div class="module-card">
-          <div>
-            <div class="card-top">
-              <span class="card-code">REAL FILE TRACE</span>
-              <span class="card-status">3-TURN VERIFIED</span>
-            </div>
-            <h3 class="card-title">42 KB Python Engine Trace</h3>
-            <p class="card-desc">valrend_real_api_billing_trace.py on src/valrend_v6_engine.py cuts Turn 1 by 96.2%, Turn 2 repeat by 99.8% (@UNCHANGED), and Turn 3 edit by 99.5% (@DELTA).</p>
-          </div>
-          <div class="card-formula">3-Turn Cumulative Input: 66,919 &rarr; 2,704 tokens (-96.0%)</div>
-        </div>
-        <div class="module-card">
-          <div>
-            <div class="card-top">
-              <span class="card-code">NATIVE SILICON</span>
-              <span class="card-status">clang++ -O3</span>
-            </div>
-            <h3 class="card-title">Apple Silicon C++20 SPSC Core</h3>
-            <p class="card-desc">17 KB libvalrend_l1.dylib loaded via ctypes. Fits in 2.5 L1 cache lines (160B alignas(64)) with a 4,096-slot lock-free SpscRingBuffer audit ledger.</p>
-          </div>
-          <div class="card-formula">1,000,000 frames: 18.70 ns/frame (53.47M frames/sec)</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Panel 2: 18-Branch Mathematical Inventory -->
-    <section class="console-panel" data-category="math">
-      <div class="panel-header">
+  <!-- Graph 2 & 3: Token Compression + Latency Trajectory -->
+  <section class="band-white" id="compression-graph">
+    <div class="band-inner">
+      <div class="section-head">
         <div>
-          <div class="panel-eyebrow">5 Mathematical Pillars &middot; Zero Probabilistic Guesswork</div>
-          <h2 class="panel-title">18-Branch Mathematical Architecture</h2>
-        </div>
-        <span class="panel-tag">Automata &bull; Info Theory &bull; Geometry &bull; Calculus &bull; Crypto</span>
-      </div>
-
-      <div class="cards-grid">
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PILLAR 1 &middot; ORDER &amp; FLOW</span><span class="card-status">v2 - v4.0</span></div>
-            <h3 class="card-title">Knaster-Tarski, Min-Cut &amp; Submodular</h3>
-            <p class="card-desc">Unbounded k=&infin; taint fixpoint (0.019 ms), Edmonds-Karp Min-Cut tool pruning (cut cost 40), and Nemhauser-Wolsey submodular packing (75.1% info retention).</p>
-          </div>
-          <div class="card-formula">lfp(F) = inf { x in L | F(x) &lt;= x }</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PILLAR 2 &middot; STATS &amp; CRYPTO</span><span class="card-status">v4 - v5.4</span></div>
-            <h3 class="card-title">Conformal PAC, NIZK &amp; QIF Capacity</h3>
-            <p class="card-desc">Vovk Conformal Frontier-to-Flash routing (&alpha;=0.01, &ge;99% accuracy), NIZK zero-PII proof bundles (-94.7% tokens), and QIF channel capacity capping leaks at &le;4 bits.</p>
-          </div>
-          <div class="card-formula">P(Y in C_q(X)) &gt;= 1 - alpha | C = max I(X;Y) &lt;= 4.0b</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PILLAR 3 &middot; SHANNON &amp; GEOMETRY</span><span class="card-status">v6.1 - v6.4</span></div>
-            <h3 class="card-title">KLT Water-Filling, Fisher &amp; W1-DRO</h3>
-            <p class="card-desc">18.29x KV-cache packing (1.258% Rel MSE), Riemannian Fisher-Hessian needle preservation (4,222.6x lower error), Zigzag Persistent Homology, and Wasserstein-1 DRO (-59.9% HBM).</p>
-          </div>
-          <div class="card-formula">b_i* = max(0, 0.5 * log2(lambda_i / theta))</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PILLAR 4 &middot; SHEAVES, MDL &amp; DPP</span><span class="card-status">v6.5 - v6.9</span></div>
-            <h3 class="card-title">Cellular Sheaves, rANS, E-Graphs &amp; DPP</h3>
-            <p class="card-desc">Swarm contradiction trap (H1 != 0, -99.1% swarm tokens), Q-Latent prefill (-99.33% CoT), bit-exact 12-bit rANS (4.440 bpb), Monoidal E-Graphs (-69.2% plan), and DPP diversity.</p>
-          </div>
-          <div class="card-formula">L_F = delta^T delta | P(S) = det(L_S) / det(L + I)</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PILLAR 5 &middot; AUTOMATA &amp; CONTROL</span><span class="card-status">v7.1 - v8.3</span></div>
-            <h3 class="card-title">VPA, Timed Zones, Pontryagin, HJB &amp; CBF</h3>
-            <p class="card-desc">Visibly Pushdown Automata stack guards (-32006), Alur-Dill Zone-3 pre-flush (0 KV evictions), HJB CoT optimal stopping (x*=0.82, -56% CoT), and Control Barrier Functions.</p>
-          </div>
-          <div class="card-formula">L_f h(x) + L_g h(x) u &gt;= -alpha(h(x))</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">HYBRID QUOTIENT</span><span class="card-status">v9 - v10.1.2</span></div>
-            <h3 class="card-title">Bisimulation Quotient Automaton</h3>
-            <p class="card-desc">Compresses 256 hybrid automaton states into 16 bisimulation equivalence classes fitting inside a 160-byte L1-resident table for branchless nanosecond evaluation.</p>
-          </div>
-          <div class="card-formula">H / ~ : 256 states &rarr; 16 quotient states (160B L1)</div>
+          <div class="section-eyebrow">Measured Telemetry</div>
+          <h2 class="section-title">Every millisecond and token, accounted for.</h2>
         </div>
       </div>
-    </section>
 
-    <!-- Panel 3: 12-Stage Core Engineering Roadmap (v10.1.1 -> v10.1.12) -->
-    <section class="console-panel" data-category="roadmap">
-      <div class="panel-header">
+      <div class="graph-split">
+        <!-- Left Graph: Live OS-Pipe Compression -->
+        <div class="graph-card">
+          <div class="section-eyebrow">Live OS-Pipe (7/7 Suites)</div>
+          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 18px;">Token Compression Breakdown</h3>
+          <div class="token-bars" id="tokenCompressionBars"></div>
+        </div>
+
+        <!-- Right Graph: Latency Trajectory SVG -->
+        <div class="graph-card">
+          <div class="section-eyebrow">Evolution Curve</div>
+          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;">Guardrail Latency Trajectory</h3>
+          <div class="svg-graph-wrap">
+            <svg viewBox="0 0 440 165" aria-label="Latency Trajectory Graph">
+              <defs>
+                <linearGradient id="appleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0071e3" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0071e3" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle Horizontal Grid -->
+              <line x1="20" y1="25" x2="420" y2="25" stroke="rgba(0,0,0,0.06)" stroke-dasharray="3 3" />
+              <line x1="20" y1="75" x2="420" y2="75" stroke="rgba(0,0,0,0.06)" stroke-dasharray="3 3" />
+              <line x1="20" y1="125" x2="420" y2="125" stroke="rgba(0,0,0,0.06)" />
+              <!-- Curve & Area -->
+              <path d="M 30 25 C 70 25, 85 95, 110 100 C 145 106, 165 112, 190 114 C 225 117, 245 120, 270 121 C 310 123, 355 124, 410 125 L 410 125 L 30 125 Z" fill="url(#appleAreaGrad)" />
+              <path d="M 30 25 C 70 25, 85 95, 110 100 C 145 106, 165 112, 190 114 C 225 117, 245 120, 270 121 C 310 123, 355 124, 410 125" fill="none" stroke="#0071e3" stroke-width="3" stroke-linecap="round" />
+              <!-- Interactive Nodes -->
+              <g id="latencySvgNodes"></g>
+              <!-- X Axis Labels -->
+              <text x="30" y="146" font-size="10" fill="#6e6e73" text-anchor="middle">Base</text>
+              <text x="110" y="146" font-size="10" fill="#6e6e73" text-anchor="middle">v1.0</text>
+              <text x="190" y="146" font-size="10" fill="#6e6e73" text-anchor="middle">v3.0</text>
+              <text x="270" y="146" font-size="10" fill="#6e6e73" text-anchor="middle">v5.10</text>
+              <text x="340" y="146" font-size="10" fill="#6e6e73" text-anchor="middle">v7-v9</text>
+              <text x="410" y="146" font-size="10" font-weight="700" fill="#0071e3" text-anchor="middle">v10.1</text>
+            </svg>
+          </div>
+          <div class="latency-pills" id="latencyPills"></div>
+          <div class="lat-readout" id="latencyReadout"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal 3-Pillar Architecture -->
+  <section class="band-surface" id="architecture">
+    <div class="band-inner">
+      <div class="section-head">
         <div>
-          <div class="panel-eyebrow">Full Systems &amp; Hardware Verification</div>
-          <h2 class="panel-title">12-Stage Engineering Roadmap (v10.1.1 &rarr; v10.1.12)</h2>
-        </div>
-        <span class="panel-tag">12 / 12 Stages PROVEN_TRUE</span>
-      </div>
-
-      <div class="table-wrap">
-        <table class="console-table">
-          <thead>
-            <tr>
-              <th>Stage</th>
-              <th>Core Engineering Subject</th>
-              <th>Verified Implementation &amp; Hardware Proof</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="mono"><strong>v10.1.1</strong></td>
-              <td>Computer Architecture &amp; L1 Hierarchy</td>
-              <td>Branchless 160B L1 Quotient Table + 64-bit SWAR + Lock-free SPSC Ring (18.70 ns/frame)</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.2</strong></td>
-              <td>OS &amp; Kernel Engineering</td>
-              <td>Progressive Schema (-90.0%), @AST_SKELETON (-94.3%), VPA (-32006), eBPF-LSM kernel isolation</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.3</strong></td>
-              <td>AOT Compiler &amp; Conformal Router</td>
-              <td>valrendc AOT C++20 constexpr policy codegen + Conformal Router (-78.4% cost) + Output HJB (-60.0%)</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.4</strong></td>
-              <td>Networks &amp; Transport</td>
-              <td>QUIC 0-RTT multiplexed transport + XDP inline drop (1/1) + RDMA KV page transfer</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.5</strong></td>
-              <td>Database Systems (DBMS)</td>
-              <td>LSM-Tree + WAL Audit Store + MVCC Shadow Snapshots for crash-safe Saga rollback</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.6</strong></td>
-              <td>Distributed Consensus</td>
-              <td>Hybrid Logical Clocks (HLC) + commutative CRDT distributed quotas + Raft revocation ledger</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.7</strong></td>
-              <td>Applied Cryptography</td>
-              <td>Merkle Mountain Ranges (MMR) O(log N) inclusion proofs + Ed25519 Biscuit + PQ ML-KEM/ML-DSA</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.8</strong></td>
-              <td>Digital Signal Processing (DSP)</td>
-              <td>Fast Walsh-Hadamard Transform O(d log d) (Parseval diff 3.6e-15) + 4-Way SIMD rANS</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.9</strong></td>
-              <td>Control Systems Engineering</td>
-              <td>Discrete PID + Model Predictive Controller (MPC) with strict Lyapunov stability decrease</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.10</strong></td>
-              <td>GPU Systems (Metal / CUDA)</td>
-              <td>Live Apple M2 Metal Fisher KV dispatch (valrend_fisher_kv.metal, 1024/1024, 97.29% energy)</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.11</strong></td>
-              <td>VLSI &amp; SmartNIC RTL</td>
-              <td>Native iverilog 13.0 (-g2012) SystemVerilog simulation PASS (250 MHz, exfil_block=1 in 8.0 ns)</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-            <tr>
-              <td class="mono"><strong>v10.1.12</strong></td>
-              <td>Queueing Theory &amp; Chaos SRE</td>
-              <td>M/G/1 Pollaczek-Khinchine W_q=2.00 ms + Circuit Breaker + Darwin sandbox-exec EPERM</td>
-              <td><span class="cut-pill">PROVEN_TRUE</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Panel 4: RFC-VALREND-001 Protocol & Patent Strategy -->
-    <section class="console-panel" data-category="protocol">
-      <div class="panel-header">
-        <div>
-          <div class="panel-eyebrow">RFC-VALREND-001 &amp; India CRI Section 3(k) IP</div>
-          <h2 class="panel-title">Wire Codecs, Error Registry &amp; Apparatus Claims</h2>
-        </div>
-        <span class="panel-tag">RFC 8785 JCS Canonicalization</span>
-      </div>
-
-      <div class="cards-grid">
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">LOSSLESS CODECS</span><span class="card-status">RFC-VALREND-001</span></div>
-            <h3 class="card-title">Wire Serialization Suite</h3>
-            <p class="card-desc">Header-once columnar @TOON, unified @DELTA diffs (&lt;70% threshold), equivalence-class @UNCHANGED memoization, HJB-stopped @AST_SKELETON, and 12-bit VRNS rANS framing.</p>
-          </div>
-          <div class="card-formula">@TOON[N] | @DELTA | @UNCHANGED | @AST_SKELETON | VRNS</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">JSON-RPC 2.0 REGISTRY</span><span class="card-status">DETERMINISTIC</span></div>
-            <h3 class="card-title">Taint Register &amp; Error Codes</h3>
-            <p class="card-desc">Monotonic 4-bit taint register (PII | SEC | EXT | PUB) enforcing deterministic blocks: -32001 Exfiltration, -32002 Quota, -32003 RugPull, -32004 QIF, -32005 TEE, -32006 VPA, -32007 Biscuit, -32008 Sheaf H1.</p>
-          </div>
-          <div class="card-formula">T_{t+1} = T_t | T_source (0b1000 PII | 0b0100 SEC | 0b0010 EXT)</div>
-        </div>
-
-        <div class="module-card">
-          <div>
-            <div class="card-top"><span class="card-code">PATENT FAMILIES</span><span class="card-status">CRI SEC 3(k)</span></div>
-            <h3 class="card-title">3 Hardware-Coupled Apparatus Families</h3>
-            <p class="card-desc">Claim Family 1: Protocol + eBPF-LSM Kernel Apparatus. Claim Family 2: GPU HBM Fisher/KLT Memory Controller. Claim Family 3: VPA + Ed25519 Biscuit + Sheaf H1 Swarm Restraint.</p>
-          </div>
-          <div class="card-formula">Dual-Provisional Cognating &rarr; V10 Complete Spec + PCT</div>
+          <div class="section-eyebrow">Core Architecture</div>
+          <h2 class="section-title">Three pillars. Zero guesswork.</h2>
         </div>
       </div>
-    </section>
 
-  </main>
+      <div class="minimal-bento">
+        <div class="bento-tile">
+          <div class="bento-tag">Formal Math</div>
+          <h3>18 Mathematical Branches</h3>
+          <p>Knaster-Tarski fixpoints, Edmonds-Karp Min-Cut, KLT water-filling (18.29x KV pack), Sheaf H1 traps, HJB stopping, and 160B Bisimulation Quotients.</p>
+        </div>
+        <div class="bento-tile">
+          <div class="bento-tag">Hardware &amp; Kernel</div>
+          <h3>12/12 Stages Proven</h3>
+          <p>Apple M2 Metal Fisher KV dispatch, native iverilog 250MHz SmartNIC RTL, eBPF-LSM syscall isolation, and lock-free C++20 SPSC audit rings.</p>
+        </div>
+        <div class="bento-tile">
+          <div class="bento-tag">RFC-VALREND-001</div>
+          <h3>Lossless Wire Codecs</h3>
+          <p>@TOON, @DELTA, @UNCHANGED, @AST_SKELETON, and 12-bit rANS paired with a 4-bit taint register and deterministic JSON-RPC blocks (-32001 to -32008).</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="console-footer">
+  <footer class="apple-footer">
     <p>HRL International Private Limited &middot; Valrend Sovereign Sector (bverify Core v10.1.12)</p>
     <p style="margin-top: 8px;">
-      <a href="index.html">Main Corporate Portal</a> &middot;
-      <a href="crypto-console.html">Institutional Crypto Console</a> &middot;
-      <a href="hrlpavan.html">Founder Knowledge Graph</a> &middot;
-      <a href="legal.html">Statutory Legal &amp; IP Charter</a>
+      <a href="index.html">Main Portal</a> &middot;
+      <a href="crypto-console.html">Crypto Console</a> &middot;
+      <a href="hrlpavan.html">Founder Graph</a> &middot;
+      <a href="legal.html">Legal &amp; IP</a>
     </p>
   </footer>
 
   <script>
-    function filterConsole(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(function(b) {
-        b.classList.remove('active');
-      });
-      if (btn) { btn.classList.add('active'); }
+    var frontierData = [
+      { name: "Claude Fable 5.2", type: "Closed", base: 103215, wire: 2033, full: 321, wireCut: "-98.0%", fullCut: "-99.7%" },
+      { name: "GPT-6.3 Astra", type: "Closed", base: 67990, wire: 1188, full: 194, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Gemini 4 Neon", type: "Closed", base: 47593, wire: 831, full: 141, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Grok 4.6", type: "Closed", base: 40794, wire: 712, full: 123, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Kimi K3", type: "Open", base: 16318, wire: 285, full: 57, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Qwen3.8-Max", type: "Open", base: 10878, wire: 190, full: 38, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Muse Spark 1.3", type: "Closed", base: 9519, wire: 166, full: 41, wireCut: "-98.3%", fullCut: "-99.6%" },
+      { name: "DeepSeek-V4-Pro", type: "Open", base: 8159, wire: 142, full: 29, wireCut: "-98.3%", fullCut: "-99.7%" },
+      { name: "Mistral 5 Flash", type: "Open", base: 5439, wire: 95, full: 19, wireCut: "-98.3%", fullCut: "-99.7%" }
+    ];
 
-      document.querySelectorAll('.console-panel').forEach(function(panel) {
-        if (category === 'all' || panel.getAttribute('data-category') === category) {
-          panel.classList.remove('hidden');
-        } else {
-          panel.classList.add('hidden');
-        }
+    function renderFrontierGraph(mode, btn) {
+      if (btn) {
+        document.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      }
+      var container = document.getElementById('frontierBarChart');
+      var maxVal = mode === 'base' ? 103215 : (mode === 'wire' ? 2033 : 321);
+      container.innerHTML = frontierData.map(function(m) {
+        var val = m[mode];
+        var pct = Math.max(4, Math.round((val / maxVal) * 100));
+        var cut = mode === 'wire' ? m.wireCut : (mode === 'full' ? m.fullCut : '0%');
+        return (
+          '<div class="bar-row">' +
+            '<div class="bar-label">' + m.name + '<span>' + m.type + ' Weights</span></div>' +
+            '<div class="bar-track"><div class="bar-fill ' + (mode === 'base' ? 'baseline' : '') + '" data-width="' + pct + '%"></div></div>' +
+            '<div class="bar-stat">$' + val.toLocaleString() + (mode !== 'base' ? '<em>' + cut + '</em>' : '') + '</div>' +
+          '</div>'
+        );
+      }).join('');
+      requestAnimationFrame(function() {
+        container.querySelectorAll('.bar-fill').forEach(function(el) {
+          el.style.width = el.getAttribute('data-width');
+        });
       });
     }
 
-    function setBenchMode(mode, btn) {
-      document.querySelectorAll('.mode-btn').forEach(function(b) {
-        b.classList.remove('active');
-      });
-      if (btn) { btn.classList.add('active'); }
+    var tokenSteps = [
+      { label: "tools/list (25 Tools)", raw: 4003, opt: 400, cut: "-90.0%" },
+      { label: "fs.read v1 (@AST_SKELETON)", raw: 2704, opt: 153, cut: "-94.3%" },
+      { label: "fs.read v2 (@DELTA)", raw: 2704, opt: 132, cut: "-95.1%" },
+      { label: "Total OS-Pipe Session", raw: 15712, opt: 1845, cut: "-88.3%" }
+    ];
 
-      var targetHeader = document.getElementById('benchTargetHeader');
-      var cutHeader = document.getElementById('benchCutHeader');
-      if (targetHeader) {
-        targetHeader.textContent = mode === 'full' ? 'Valrend Full (Engine)' : 'Valrend Wire';
-      }
-      if (cutHeader) {
-        cutHeader.textContent = mode === 'full' ? 'Full Cost Cut' : 'Wire Cost Cut';
-      }
-
-      document.querySelectorAll('.bench-val').forEach(function(el) {
-        el.innerHTML = '<strong>' + el.getAttribute(mode === 'full' ? 'data-full' : 'data-wire') + '</strong>';
-      });
-      document.querySelectorAll('.bench-cut').forEach(function(el) {
-        el.textContent = el.getAttribute(mode === 'full' ? 'data-full' : 'data-wire');
+    function renderTokenBars() {
+      var el = document.getElementById('tokenCompressionBars');
+      el.innerHTML = tokenSteps.map(function(s) {
+        var optPct = Math.max(3, Math.round((s.opt / s.raw) * 100));
+        return (
+          '<div>' +
+            '<div class="token-group-head">' +
+              '<span>' + s.label + '</span>' +
+              '<span class="token-cut">' + s.raw.toLocaleString() + ' &rarr; ' + s.opt.toLocaleString() + ' (' + s.cut + ')</span>' +
+            '</div>' +
+            '<div class="dual-track">' +
+              '<div class="track-line"><div class="track-raw" style="width: 100%"></div></div>' +
+              '<div class="track-line"><div class="track-valrend" data-width="' + optPct + '%"></div></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      requestAnimationFrame(function() {
+        el.querySelectorAll('.track-valrend').forEach(function(bar) {
+          bar.style.width = bar.getAttribute('data-width');
+        });
       });
     }
+
+    var latencyPoints = [
+      { id: "Base", x: 30, y: 25, val: "850.0 ms", note: "LLM-as-a-Judge (0% formal proof)" },
+      { id: "v1.0", x: 110, y: 100, val: "18.0 ms", note: "Stdio Proxy + SHA-256 Pinning" },
+      { id: "v3.0", x: 190, y: 114, val: "6.9 ms", note: "7-Layer Math (@TOON/@DELTA/KV)" },
+      { id: "v5.10", x: 270, y: 121, val: "<0.2 ms", note: "eBPF-LSM + Radix KV + TEE" },
+      { id: "v7-v9", x: 340, y: 124, val: "<100 us", note: "VPA + HJB + Bisimulation Quotient" },
+      { id: "v10.1", x: 410, y: 125, val: "18.70 ns", note: "C++20 L1/SWAR (53.47M frames/sec)" }
+    ];
+
+    function selectLatency(idx) {
+      var nodes = document.getElementById('latencySvgNodes');
+      var pills = document.getElementById('latencyPills');
+      var readout = document.getElementById('latencyReadout');
+      var pt = latencyPoints[idx];
+
+      nodes.innerHTML = latencyPoints.map(function(p, i) {
+        var active = i === idx;
+        return '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (active ? 6 : 4) + '" fill="' + (active ? '#0071e3' : '#ffffff') + '" stroke="#0071e3" stroke-width="2.5" style="cursor:pointer" onclick="selectLatency(' + i + ')" />';
+      }).join('');
+
+      pills.innerHTML = latencyPoints.map(function(p, i) {
+        return '<button class="lat-pill ' + (i === idx ? 'active' : '') + '" onclick="selectLatency(' + i + ')">' + p.id + '</button>';
+      }).join('');
+
+      readout.innerHTML = '<strong>' + pt.id + ' &middot; ' + pt.val + '</strong><span style="color:#6e6e73">' + pt.note + '</span>';
+    }
+
+    renderFrontierGraph('wire');
+    renderTokenBars();
+    selectLatency(5);
   </script>
 </body>
 </html>
