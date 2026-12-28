@@ -560,6 +560,68 @@
       cursor: wait;
     }
 
+    /* Motion Canvas Interactive Architecture Theater */
+    .mc-theater {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+    }
+    .mc-canvas-wrap {
+      width: 100%;
+      background: #fbfbfd;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .mc-canvas-wrap canvas {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+    .mc-timeline-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .mc-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--apple-text);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .mc-play-btn:hover {
+      background: var(--apple-blue);
+      transform: scale(1.06);
+    }
+    .mc-scrubber {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--apple-blue);
+      cursor: pointer;
+    }
+    .mc-timecode {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--apple-muted);
+      min-width: 78px;
+      text-align: right;
+    }
+
     /* Alternating Apple Sections */
     .band-surface {
       background: var(--apple-surface);
@@ -873,13 +935,34 @@
     </div>
   </section>
 
-  <!-- Graph 2 & 3: Token Compression + Latency Evolution Curve -->
+  <!-- Graph 2 & 3: Motion Canvas Live Pipeline + Token Compression + Latency Curve -->
   <section class="band-surface" id="compression-graph">
     <div class="band-inner">
       <div class="section-head">
         <div class="section-eyebrow">How Valrend Works</div>
         <h2 class="section-title">Why AI agents get slow and expensive, and how Valrend fixes both.</h2>
         <p class="section-sub">Two bottlenecks slow down every AI coding session: sending the same files over and over, and waiting for slow security checks.</p>
+      </div>
+
+      <!-- Motion Canvas 60fps Keyframe Pipeline Theater -->
+      <div class="mc-theater scroll-reveal">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom: 2px;">Live Signal Flow &middot; 60fps Keyframe Canvas</div>
+            <h3 style="font-size: 19px; font-weight: 700; letter-spacing: -0.02em;">Real-Time Request &amp; Firewall Pipeline</h3>
+          </div>
+          <span id="mcPhaseBadge" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 980px; background: rgba(0, 113, 227, 0.09); color: #0071e3;">Phase 1 &middot; Token Compression (-96.2%)</span>
+        </div>
+        <div class="mc-canvas-wrap">
+          <canvas id="motionCanvasStage"></canvas>
+        </div>
+        <div class="mc-timeline-bar">
+          <button class="mc-play-btn" id="mcPlayBtn" onclick="toggleMcPlay()" aria-label="Play or pause animation">
+            <svg id="mcPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <input type="range" min="0" max="600" value="0" class="mc-scrubber" id="mcScrubber" oninput="scrubMc(this.value)" aria-label="Animation timeline scrubber" />
+          <div class="mc-timecode" id="mcTimecode">0.00s / 6.00s</div>
+        </div>
       </div>
 
       <div class="graph-split">
@@ -1477,6 +1560,177 @@
         lbl.textContent = prevText;
       }
     }
+
+    /* Motion Canvas Style 60fps Programmatic Keyframe Pipeline */
+    var mcPlaying = true;
+    var mcTime = 0; // 0 to 6.0 seconds
+    var mcLastTs = null;
+
+    function toggleMcPlay() {
+      mcPlaying = !mcPlaying;
+      var icon = document.getElementById('mcPlayIcon');
+      icon.innerHTML = mcPlaying
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+      if (mcPlaying) mcLastTs = null;
+    }
+
+    function scrubMc(val) {
+      mcTime = (parseFloat(val) / 600) * 6.0;
+      drawMotionStage(mcTime);
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function drawMotionStage(t) {
+      var canvas = document.getElementById('motionCanvasStage');
+      if (!canvas) return;
+      var rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.round(rect.width * dpr);
+      var h = Math.round(rect.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      var ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      var cw = rect.width;
+      var ch = rect.height;
+
+      // Subtle Motion Canvas dot grid
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.fillStyle = 'rgba(0,0,0,0.06)';
+      for (var gx = 18; gx < cw; gx += 28) {
+        for (var gy = 18; gy < ch; gy += 28) {
+          ctx.beginPath(); ctx.arc(gx, gy, 1, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      var nodeW = Math.min(180, cw * 0.23);
+      var nodeH = 74;
+      var cy = ch * 0.48;
+      var x1 = Math.max(24, cw * 0.08);
+      var x2 = cw * 0.5 - nodeW / 2;
+      var x3 = Math.min(cw - nodeW - 24, cw * 0.92 - nodeW);
+
+      // Connecting signal splines
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1 + nodeW, cy);
+      ctx.lineTo(x2, cy);
+      ctx.moveTo(x2 + nodeW, cy);
+      ctx.lineTo(x3, cy);
+      ctx.stroke();
+
+      // Phase calculation (0-2s Compression, 2-4s Attack Block, 4-6s Verified Fast Delivery)
+      var phase = t < 2 ? 0 : (t < 4 ? 1 : 2);
+      var p = (t % 2) / 2; // 0 -> 1 within phase
+      var ep = easeInOutCubic(p);
+
+      var badge = document.getElementById('mcPhaseBadge');
+      if (phase === 0) {
+        badge.textContent = 'Phase 1 \u00b7 Token Compression (42 KB \u2192 1.5 KB)';
+        badge.style.background = 'rgba(0, 113, 227, 0.1)';
+        badge.style.color = '#0071e3';
+      } else if (phase === 1) {
+        badge.textContent = 'Phase 2 \u00b7 Attack Blocked in 1.25 ns (0 Bytes Leaked)';
+        badge.style.background = 'rgba(209, 0, 45, 0.1)';
+        badge.style.color = '#d1002d';
+      } else {
+        badge.textContent = 'Phase 3 \u00b7 Verified Prompt Delivered (-99.7% Cost)';
+        badge.style.background = 'rgba(22, 163, 74, 0.1)';
+        badge.style.color = '#16a34a';
+      }
+
+      // Draw animated signal packet
+      var startX = x1 + nodeW + 10;
+      var midX = x2 + nodeW / 2;
+      var endX = x3 - 10;
+      var px, pColor, pLabel, pRadius;
+
+      if (phase === 0) {
+        px = startX + (endX - startX) * ep;
+        var pastGate = px > midX;
+        pColor = pastGate ? '#0071e3' : '#8e8e93';
+        pRadius = pastGate ? 7 : 11;
+        pLabel = pastGate ? '1.5 KB (-96.2%)' : '42 KB Raw';
+      } else if (phase === 1) {
+        var hitX = x2 - 8;
+        px = p < 0.55 ? startX + (hitX - startX) * (p / 0.55) : hitX;
+        pColor = '#d1002d';
+        pRadius = p < 0.55 ? 9 : Math.max(0, 9 * (1 - (p - 0.55) / 0.45));
+        pLabel = p < 0.55 ? 'Secret Leak Attack' : 'BLOCKED (1.25 ns)';
+      } else {
+        px = startX + (endX - startX) * ep;
+        pColor = '#16a34a';
+        pRadius = 8;
+        pLabel = 'Verified \u2713';
+      }
+
+      if (pRadius > 0.5) {
+        ctx.save();
+        ctx.shadowColor = pColor;
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = pColor;
+        ctx.beginPath();
+        ctx.arc(px, cy, pRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = pColor;
+      ctx.font = '700 11.5px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(pLabel, px, cy - 22);
+
+      // Draw 3 Studio Nodes
+      function drawNode(nx, title, sub, accent, glow) {
+        ctx.save();
+        ctx.shadowColor = glow ? accent : 'rgba(0,0,0,0.06)';
+        ctx.shadowBlur = glow ? 22 : 14;
+        ctx.shadowOffsetY = 4;
+        ctx.fillStyle = '#ffffff';
+        roundRectPath(ctx, nx, cy - nodeH / 2, nodeW, nodeH, 16);
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = glow ? accent : 'rgba(0,0,0,0.08)';
+        ctx.lineWidth = glow ? 2 : 1;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1d1d1f';
+        ctx.font = '700 13.5px "SF Pro Display", -apple-system, sans-serif';
+        ctx.fillText(title, nx + nodeW / 2, cy - 6);
+        ctx.fillStyle = accent;
+        ctx.font = '600 11px ui-monospace, Menlo, monospace';
+        ctx.fillText(sub, nx + nodeW / 2, cy + 14);
+      }
+
+      drawNode(x1, 'AI Coding Agent', 'Claude / GPT / Gemini', '#6e6e73', false);
+      drawNode(x2, 'Valrend v18', phase === 1 ? 'Firewall Active' : '1.25 ns L1 Gate', phase === 1 ? '#d1002d' : '#0071e3', true);
+      drawNode(x3, 'Tools & Cloud API', phase === 2 ? '$321/mo (-99.7%)' : 'Zero Bloat / Safe', '#16a34a', phase === 2);
+
+      ctx.restore();
+      document.getElementById('mcTimecode').textContent = t.toFixed(2) + 's / 6.00s';
+      document.getElementById('mcScrubber').value = Math.round((t / 6.0) * 600);
+    }
+
+    function loopMotion(ts) {
+      if (mcPlaying) {
+        if (mcLastTs !== null) {
+          mcTime = (mcTime + (ts - mcLastTs) / 1000) % 6.0;
+        }
+        mcLastTs = ts;
+        drawMotionStage(mcTime);
+      }
+      requestAnimationFrame(loopMotion);
+    }
+    requestAnimationFrame(loopMotion);
   </script>
 </body>
 </html>
