@@ -349,6 +349,12 @@
       flex-shrink: 0;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .col-icon-badge img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
     .contra-col:hover .col-icon-badge,
     .contra-col.active .col-icon-badge {
       transform: translateY(-2px);
@@ -833,17 +839,25 @@
 
   <script>
     function iconSvg(kind) {
-      if (kind === 'claude') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>';
-      if (kind === 'gpt') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M5 8l14 8M19 8L5 16"/></svg>';
-      if (kind === 'gemini') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="#2563eb"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>';
-      if (kind === 'grok') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2"><path d="M4 4l16 16M20 4L4 20"/></svg>';
-      if (kind === 'kimi') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2.3"><path d="M6 4v16M18 4l-9 8 9 8"/></svg>';
-      if (kind === 'qwen') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/></svg>';
-      if (kind === 'deepseek') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#0284c7"/></svg>';
-      if (kind === 'mistral') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="#ea580c"><rect x="4" y="5" width="4" height="4"/><rect x="16" y="5" width="4" height="4"/><rect x="4" y="10" width="16" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></svg>';
-      if (kind === 'muse') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2.2"><path d="M3 12c0-3 3-5 5-5s4 5 4 5 2-5 4-5 5 2 5 5-3 5-5 5-4-5-4-5-2 5-4 5-5-2-5-5z"/></svg>';
-      if (kind === 'silicon') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>';
-      return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>';
+      var map = {
+        claude: 'assets/brands/models/claude.svg',
+        gpt: 'assets/brands/models/openai.svg',
+        gemini: 'assets/brands/models/gemini.svg',
+        grok: 'assets/brands/models/grok.svg',
+        kimi: 'assets/brands/models/kimi.svg',
+        qwen: 'assets/brands/models/qwen.svg',
+        muse: 'assets/brands/models/meta.svg',
+        deepseek: 'assets/brands/models/deepseek.svg',
+        mistral: 'assets/brands/models/mistral.svg',
+        go: 'assets/brands/models/go.svg',
+        arm: 'assets/brands/models/arm.svg',
+        rust: 'assets/brands/models/rust.svg',
+        swift: 'assets/brands/models/swift.svg',
+        cpp: 'assets/brands/models/cplusplus.svg',
+        rtl: 'assets/brands/valrend-eagle.png'
+      };
+      var src = map[kind] || 'assets/brands/valrend-eagle.png';
+      return '<img src="' + src + '" alt="' + kind + '" loading="lazy" />';
     }
 
     var modelsBoard = [
@@ -859,12 +873,12 @@
     ];
 
     var siliconBoard = [
-      { name: "Go Security Gate", icon: "silicon", val: 800, label: "1.25 ns", desc: "800 Million checks/sec (Native Go)" },
-      { name: "Apple Silicon ASM", icon: "silicon", val: 238, label: "4.20 ns", desc: "238 Million checks/sec (ARM64 Assembly)" },
-      { name: "Rust Security Gate", icon: "silicon", val: 202, label: "4.95 ns", desc: "202 Million checks/sec (Zero-Copy Rust)" },
-      { name: "Swift Security Gate", icon: "silicon", val: 175, label: "5.72 ns", desc: "175 Million checks/sec (macOS Native)" },
-      { name: "SmartNIC Hardware", icon: "silicon", val: 125, label: "8.00 ns", desc: "125 Million checks/sec (250 MHz RTL Chip)" },
-      { name: "C++20 Core", icon: "silicon", val: 53.5, label: "18.7 ns", desc: "53.5 Million checks/sec (Python FFI Bridge)" }
+      { name: "Go Security Gate", icon: "go", val: 800, label: "1.25 ns", desc: "800 Million checks/sec (Native Go)" },
+      { name: "Apple Silicon ASM", icon: "arm", val: 238, label: "4.20 ns", desc: "238 Million checks/sec (ARM64 Assembly)" },
+      { name: "Rust Security Gate", icon: "rust", val: 202, label: "4.95 ns", desc: "202 Million checks/sec (Zero-Copy Rust)" },
+      { name: "Swift Security Gate", icon: "swift", val: 175, label: "5.72 ns", desc: "175 Million checks/sec (macOS Native)" },
+      { name: "SmartNIC Hardware", icon: "rtl", val: 125, label: "8.00 ns", desc: "125 Million checks/sec (250 MHz RTL Chip)" },
+      { name: "C++20 Core", icon: "cpp", val: 53.5, label: "18.7 ns", desc: "53.5 Million checks/sec (Python FFI Bridge)" }
     ];
 
     var currentMode = 'full';
