@@ -1320,29 +1320,31 @@
         ctx.fillText(titleText, innerX, titleY);
 
         var legY = titleY + titleSize * 1.45;
-        var legSize = Math.round(titleSize * 0.56);
+        var legSize = Math.round(titleSize * 0.54);
         ctx.font = '500 ' + legSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        var beforeText = 'Before (Without Valrend)';
         ctx.fillStyle = '#c7c7cc';
         ctx.beginPath(); ctx.arc(innerX + 10, legY + legSize * 0.5, 10, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#6e6e73';
-        ctx.fillText('Before (Without Valrend)', innerX + 30, legY);
+        ctx.fillText(beforeText, innerX + 30, legY);
 
-        var afterLegX = innerX + 340;
+        var beforeW = ctx.measureText(beforeText).width;
+        var afterLegX = innerX + 30 + beforeW + 44;
         ctx.fillStyle = '#0071e3';
         ctx.beginPath(); ctx.arc(afterLegX + 10, legY + legSize * 0.5, 10, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#6e6e73';
         ctx.fillText('After (With Valrend)', afterLegX + 30, legY);
 
-        // Chart Area (Auto-scaled to aspect ratio!)
-        var chartTop = legY + legSize * 2.6;
-        var chartBottom = H - pad * (isPortrait ? 3.0 : 2.75);
-        var maxBarH = chartBottom - chartTop - Math.round(H * 0.10);
+        // Chart Area (Auto-scaled to aspect ratio with zero overlap)
+        var chartTop = legY + legSize * 2.8;
+        var chartBottom = H - pad * (isPortrait ? 3.1 : 2.8);
+        var maxBarH = chartBottom - chartTop - Math.round(H * 0.11);
         var colW = innerW / items.length;
         var barW = Math.min(Math.round(colW * 0.34), 68);
         var gap = Math.max(6, Math.round(barW * 0.16));
-        var badgeR = Math.min(Math.round(colW * 0.24), isPortrait ? 38 : 34);
-        var labelSize = Math.max(18, Math.round(colW * (isPortrait ? 0.13 : 0.115)));
-        var scoreSize = Math.max(18, Math.round(colW * (isPortrait ? 0.125 : 0.11)));
+        var badgeR = Math.min(Math.round(colW * 0.22), isPortrait ? 36 : 32);
+        var labelSize = Math.max(18, Math.round(colW * (isPortrait ? 0.12 : 0.11)));
+        var baseScoreSize = Math.max(16, Math.round(colW * (isPortrait ? 0.105 : 0.095)));
 
         var maxBase = currentMode === 'silicon' ? 800 : modelsBoard[0].base;
 
@@ -1371,16 +1373,21 @@
           roundRectPath(ctx, xRight, chartBottom - hAfter, barW, hAfter, 10);
           ctx.fill();
 
-          // Score above tallest bar
+          // Score above tallest bar (auto-fit width so columns never collide)
           var topBarY = chartBottom - Math.max(hBefore, hAfter);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           ctx.fillStyle = '#1d1d1f';
-          ctx.font = '700 ' + scoreSize + 'px ui-monospace, Menlo, monospace';
+          var fitScoreSize = baseScoreSize;
+          ctx.font = '700 ' + fitScoreSize + 'px ui-monospace, Menlo, monospace';
+          while (fitScoreSize > 12 && ctx.measureText(scoreStr).width > colW * 0.90) {
+            fitScoreSize -= 1;
+            ctx.font = '700 ' + fitScoreSize + 'px ui-monospace, Menlo, monospace';
+          }
           ctx.fillText(scoreStr, cx, topBarY - 14);
 
           // Circular badge above score
-          var badgeY = topBarY - 14 - scoreSize - 16 - badgeR;
+          var badgeY = topBarY - 14 - fitScoreSize - 16 - badgeR;
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.08)';
           ctx.shadowBlur = 14;
@@ -1425,16 +1432,22 @@
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#1d1d1f';
-        ctx.font = '600 ' + Math.round(pillH * 0.32) + 'px "SF Pro Display", -apple-system, sans-serif';
+        var footSize = Math.round(pillH * 0.30);
+        ctx.font = '600 ' + footSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        var selItem = items[selectedIdx] || items[0];
         var footText = currentMode === 'silicon'
-          ? 'Valrend v18 Silicon: 1.25 ns Go L1 Gate (800M checks/sec) vs. 850 ms LLM Judge'
-          : 'Claude Fable 5.2: $103,215/mo -> $' + (currentMode === 'wire' ? '2,033' : '321') + '/mo (-99.7% Saved)';
+          ? selItem.name + ': ' + selItem.label + ' vs. 850 ms LLM Judge'
+          : selItem.name + ': $' + selItem.base.toLocaleString() + '/mo -> $' + (currentMode === 'wire' ? selItem.wire : selItem.full).toLocaleString() + '/mo (-' + (((selItem.base - (currentMode === 'wire' ? selItem.wire : selItem.full)) / selItem.base) * 100).toFixed(1) + '%)';
+        while (footSize > 18 && ctx.measureText(footText).width > innerW * 0.72) {
+          footSize -= 2;
+          ctx.font = '600 ' + footSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        }
         ctx.fillText(footText, innerX + 28, pillY + pillH / 2);
 
         ctx.textAlign = 'right';
         ctx.fillStyle = '#0071e3';
         ctx.font = '700 ' + Math.round(pillH * 0.30) + 'px "SF Pro Display", -apple-system, sans-serif';
-        ctx.fillText('HRL International Pvt. Ltd.', innerX + innerW - 28, pillY + pillH / 2);
+        ctx.fillText('Valrend Labs', innerX + innerW - 28, pillY + pillH / 2);
 
         var link = document.createElement('a');
         link.download = 'valrend-v18-' + currentMode + '-' + exportCfg.tag.replace(':', 'x') + '-' + W + 'x' + H + '.png';
