@@ -803,7 +803,8 @@
         <a href="index.html" class="nav-link">HRL Portal</a>
         <a href="hrl-country.html" class="nav-link">HRL Society</a>
         <a href="https://www.valrend.com" target="_blank" rel="noopener noreferrer" class="nav-link">www.valrend.com</a>
-        <a href="https://leanpub.com/valrend-dqe-og118" target="_blank" rel="noopener noreferrer" class="nav-cta">280p Book</a>
+        <a href="https://leanpub.com/valrend-dqe-og118" target="_blank" rel="noopener noreferrer" class="nav-link hide-sm">280p Book</a>
+        <a href="#buy-valrend" class="nav-cta">Buy</a>
       </div>
     </div>
   </nav>
@@ -987,6 +988,37 @@
           <h3>280-Page Technical Book</h3>
           <p>Full mathematical proofs, cross-language benchmarks (Python, Go, Rust, Swift), and hardware RTL designs documented in the Og-118 Monograph.</p>
           <a href="https://leanpub.com/valrend-dqe-og118" target="_blank" rel="noopener noreferrer" class="bento-link">Read Og-118 Monograph on Leanpub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Apple-Style Buy / Request Whop Link Section -->
+  <section class="band-surface" id="buy-valrend">
+    <div class="band-inner">
+      <div class="graph-card" style="text-align: center; padding: 48px 28px;">
+        <div class="section-eyebrow">Purchase &amp; Licensing</div>
+        <h2 class="section-title" style="margin-bottom: 10px;">Get Valrend v18.</h2>
+        <p class="section-sub" style="margin: 0 auto 26px;">
+          Send a quick email request saying you need Valrend, and we will reply with your private Whop product link to buy and activate.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; margin: 0 auto 18px;">
+          <input type="text" id="buyName" placeholder="Your Name" aria-label="Your Name" style="flex: 1; min-width: 170px; padding: 11px 16px; border-radius: 980px; border: 1px solid rgba(0,0,0,0.12); background: #f5f5f7; font-size: 13.5px; color: #1d1d1f; outline: none;" />
+          <select id="buyTier" aria-label="License Tier" style="padding: 11px 16px; border-radius: 980px; border: 1px solid rgba(0,0,0,0.12); background: #f5f5f7; font-size: 13.5px; color: #1d1d1f; outline: none; cursor: pointer;">
+            <option value="Individual License">Individual License</option>
+            <option value="Team / Startup License">Team / Startup</option>
+            <option value="Enterprise License">Enterprise</option>
+          </select>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center;">
+          <a href="mailto:hrlinternationalprivatelimited@gmail.com?subject=Request%20to%20Buy%20Valrend%20v18%20(Whop%20Link)&body=Hey%2C%20I%20need%20Valrend%20v18.%20Please%20send%20me%20the%20Whop%20product%20link%20to%20buy." onclick="return openBuyMail(this);" class="export-btn" style="padding: 12px 24px; font-size: 14px; text-decoration: none;">
+            <span>Request Whop Buy Link via Email &rarr;</span>
+          </a>
+          <button type="button" onclick="copySupportEmail(this)" class="ratio-pill" style="padding: 11px 18px; font-size: 13px;">
+            Copy Email (hrlinternationalprivatelimited@gmail.com)
+          </button>
         </div>
       </div>
     </div>
@@ -1760,6 +1792,28 @@
       requestAnimationFrame(loopMotion);
     }
     requestAnimationFrame(loopMotion);
+
+    function openBuyMail(linkEl) {
+      var name = (document.getElementById('buyName').value || '').trim();
+      var tier = document.getElementById('buyTier').value || 'Individual License';
+      var greeting = name ? ('Hey, I am ' + name + '. ') : 'Hey, ';
+      var body = greeting + 'I need Valrend v18 (' + tier + '). Please send me the Whop product link to buy.';
+      linkEl.href = 'mailto:hrlinternationalprivatelimited@gmail.com?subject=' +
+        encodeURIComponent('Request to Buy Valrend v18 (' + tier + ')') +
+        '&body=' + encodeURIComponent(body);
+      return true;
+    }
+
+    function copySupportEmail(btn) {
+      var email = 'hrlinternationalprivatelimited@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function() {
+          var prev = btn.textContent;
+          btn.textContent = 'Copied: ' + email;
+          setTimeout(function() { btn.textContent = prev; }, 2200);
+        });
+      }
+    }
   </script>
 </body>
 </html>
