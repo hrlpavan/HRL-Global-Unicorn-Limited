@@ -499,6 +499,67 @@
       margin-top: 10px;
     }
 
+    /* Social Share & Export Bar */
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .share-ratios {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ratio-pill {
+      padding: 6px 12px;
+      border-radius: 980px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      background: #ffffff;
+      color: var(--apple-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ratio-pill:hover {
+      border-color: rgba(0, 113, 227, 0.4);
+      color: var(--apple-text);
+    }
+    .ratio-pill.active {
+      background: var(--apple-text);
+      color: #ffffff;
+      border-color: var(--apple-text);
+    }
+    .export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 980px;
+      border: none;
+      background: var(--apple-blue);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .export-btn:hover {
+      background: #0062c4;
+      transform: translateY(-1px);
+    }
+    .export-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     /* Alternating Apple Sections */
     .band-surface {
       background: var(--apple-surface);
@@ -795,6 +856,20 @@
       </div>
 
       <div class="board-inspector" id="boardInspector"></div>
+
+      <div class="share-bar">
+        <div class="share-ratios" role="group" aria-label="Social Aspect Ratio">
+          <span style="font-size: 12px; font-weight: 600; color: #6e6e73; margin-right: 4px;">Export Ratio:</span>
+          <button class="ratio-pill active" onclick="selectExportRatio('16:9', 2400, 1350, this)">X / LinkedIn (16:9)</button>
+          <button class="ratio-pill" onclick="selectExportRatio('4:5', 2160, 2700, this)">Instagram (4:5 · 4K)</button>
+          <button class="ratio-pill" onclick="selectExportRatio('1:1', 2160, 2160, this)">Square (1:1)</button>
+          <button class="ratio-pill" onclick="selectExportRatio('9:16', 2160, 3840, this)">Story / Reel (9:16 · 4K)</button>
+        </div>
+        <button class="export-btn" id="exportPngBtn" onclick="exportLeaderboardPng()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="exportBtnLabel">Download 2400&times;1350 PNG</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -999,7 +1074,7 @@
           );
         }).join('');
       } else {
-        var modeLabel = mode === 'wire' ? 'Wire Mode (Closed APIs)' : 'Engine Mode (Full Optimization)';
+        var modeLabel = mode === 'wire' ? 'Wire Mode' : 'Engine Mode';
         sub.textContent = "Before vs. After monthly API cost (" + modeLabel + ")";
         helper.textContent = "Gray = monthly cost without Valrend. Blue = monthly cost with Valrend. Click any model for details.";
         var maxBase = modelsBoard[0].base;
@@ -1124,6 +1199,251 @@
       document.querySelectorAll('.scroll-reveal').forEach(function(el) { io.observe(el); });
     } else {
       document.querySelectorAll('.scroll-reveal').forEach(function(el) { el.classList.add('in-view'); });
+    }
+
+    /* High-Res Auto-Ratio Social PNG Exporter */
+    var exportCfg = { tag: '16:9', w: 2400, h: 1350 };
+
+    function selectExportRatio(tag, w, h, btn) {
+      exportCfg = { tag: tag, w: w, h: h };
+      document.querySelectorAll('.ratio-pill').forEach(function(p) { p.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      document.getElementById('exportBtnLabel').textContent = 'Download ' + w + '\u00d7' + h + ' PNG';
+    }
+
+    function loadImg(src) {
+      return new Promise(function(resolve) {
+        var img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() { resolve(img); };
+        img.onerror = function() { resolve(null); };
+        img.src = src;
+      });
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      var rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    async function exportLeaderboardPng() {
+      var btn = document.getElementById('exportPngBtn');
+      var lbl = document.getElementById('exportBtnLabel');
+      var prevText = lbl.textContent;
+      btn.disabled = true;
+      lbl.textContent = 'Rendering 4K PNG...';
+
+      try {
+        var W = exportCfg.w;
+        var H = exportCfg.h;
+        var canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        var isPortrait = H > W;
+        var pad = Math.round(Math.min(W, H) * 0.065);
+
+        // Clean Apple white outer canvas + soft card
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = '#f7f7f8';
+        roundRectPath(ctx, pad * 0.5, pad * 0.5, W - pad, H - pad, Math.round(pad * 0.45));
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        var innerX = pad * 1.15;
+        var innerW = W - pad * 2.3;
+        var topY = pad * 1.1;
+
+        // Load Eagle + Model icons
+        var items = currentMode === 'silicon' ? siliconBoard : modelsBoard;
+        var iconPaths = {
+          claude: 'assets/brands/models/claude.svg',
+          gpt: 'assets/brands/models/openai.svg',
+          gemini: 'assets/brands/models/gemini.svg',
+          grok: 'assets/brands/models/grok.svg',
+          kimi: 'assets/brands/models/kimi.svg',
+          qwen: 'assets/brands/models/qwen.svg',
+          muse: 'assets/brands/models/meta.svg',
+          deepseek: 'assets/brands/models/deepseek.svg',
+          mistral: 'assets/brands/models/mistral.svg',
+          go: 'assets/brands/models/go.svg',
+          arm: 'assets/brands/models/arm.svg',
+          rust: 'assets/brands/models/rust.svg',
+          swift: 'assets/brands/models/swift.svg',
+          cpp: 'assets/brands/models/cplusplus.svg',
+          rtl: 'assets/brands/valrend-eagle.png'
+        };
+        var eagleImg = await loadImg('assets/brands/valrend-eagle.png');
+        var loadedIcons = await Promise.all(items.map(function(d) {
+          return loadImg(iconPaths[d.icon] || 'assets/brands/valrend-eagle.png');
+        }));
+
+        // Header Lockup
+        var logoH = Math.round(Math.min(W, H) * 0.032);
+        if (eagleImg) {
+          var lw = Math.round(logoH * (eagleImg.width / eagleImg.height));
+          ctx.drawImage(eagleImg, innerX, topY, lw, logoH);
+          ctx.fillStyle = '#1d1d1f';
+          ctx.font = '700 ' + Math.round(logoH * 0.72) + 'px "SF Pro Display", -apple-system, sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('VALREND LABS', innerX + lw + 18, topY + logoH / 2);
+        }
+
+        // Right meta
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#6e6e73';
+        ctx.font = '500 ' + Math.round(logoH * 0.56) + 'px "SF Pro Display", -apple-system, sans-serif';
+        ctx.fillText('Valrend v18 (Og-118)', innerX + innerW, topY + logoH * 0.35);
+        ctx.fillText(currentMode === 'silicon' ? 'Polyglot L1 Hardware Gates' : '10,000 Heavy Sessions / Month', innerX + innerW, topY + logoH * 1.05);
+
+        // Title & Legend
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        var titleY = topY + logoH + Math.round(pad * 0.55);
+        var titleSize = Math.round(Math.min(W, H) * (isPortrait ? 0.029 : 0.032));
+        ctx.fillStyle = '#1d1d1f';
+        ctx.font = '700 ' + titleSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        var titleText = currentMode === 'silicon'
+          ? 'Before (850 ms LLM Judge) vs. After (Valrend L1 Gate)'
+          : 'Before vs. After Monthly API Cost (' + (currentMode === 'wire' ? 'Wire Mode' : 'Engine Mode') + ')';
+        ctx.fillText(titleText, innerX, titleY);
+
+        var legY = titleY + titleSize * 1.45;
+        var legSize = Math.round(titleSize * 0.56);
+        ctx.font = '500 ' + legSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        ctx.fillStyle = '#c7c7cc';
+        ctx.beginPath(); ctx.arc(innerX + 10, legY + legSize * 0.5, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#6e6e73';
+        ctx.fillText('Before (Without Valrend)', innerX + 30, legY);
+
+        var afterLegX = innerX + 340;
+        ctx.fillStyle = '#0071e3';
+        ctx.beginPath(); ctx.arc(afterLegX + 10, legY + legSize * 0.5, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#6e6e73';
+        ctx.fillText('After (With Valrend)', afterLegX + 30, legY);
+
+        // Chart Area (Auto-scaled to aspect ratio!)
+        var chartTop = legY + legSize * 2.6;
+        var chartBottom = H - pad * (isPortrait ? 3.0 : 2.75);
+        var maxBarH = chartBottom - chartTop - Math.round(H * 0.10);
+        var colW = innerW / items.length;
+        var barW = Math.min(Math.round(colW * 0.34), 68);
+        var gap = Math.max(6, Math.round(barW * 0.16));
+        var badgeR = Math.min(Math.round(colW * 0.24), isPortrait ? 38 : 34);
+        var labelSize = Math.max(18, Math.round(colW * (isPortrait ? 0.13 : 0.115)));
+        var scoreSize = Math.max(18, Math.round(colW * (isPortrait ? 0.125 : 0.11)));
+
+        var maxBase = currentMode === 'silicon' ? 800 : modelsBoard[0].base;
+
+        items.forEach(function(d, i) {
+          var cx = innerX + colW * i + colW / 2;
+          var hBefore, hAfter, scoreStr;
+          if (currentMode === 'silicon') {
+            hBefore = maxBarH;
+            hAfter = Math.max(14, Math.round(maxBarH * 0.04));
+            scoreStr = d.label;
+          } else {
+            var afterVal = currentMode === 'wire' ? d.wire : d.full;
+            hBefore = Math.max(24, Math.round((d.base / maxBase) * maxBarH));
+            hAfter = Math.max(12, Math.round((afterVal / maxBase) * maxBarH));
+            scoreStr = fmtK(d.base) + ' -> ' + fmtK(afterVal);
+          }
+
+          // Paired bars
+          var xLeft = cx - barW - gap / 2;
+          var xRight = cx + gap / 2;
+          ctx.fillStyle = '#c7c7cc';
+          roundRectPath(ctx, xLeft, chartBottom - hBefore, barW, hBefore, 10);
+          ctx.fill();
+
+          ctx.fillStyle = '#0071e3';
+          roundRectPath(ctx, xRight, chartBottom - hAfter, barW, hAfter, 10);
+          ctx.fill();
+
+          // Score above tallest bar
+          var topBarY = chartBottom - Math.max(hBefore, hAfter);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = '#1d1d1f';
+          ctx.font = '700 ' + scoreSize + 'px ui-monospace, Menlo, monospace';
+          ctx.fillText(scoreStr, cx, topBarY - 14);
+
+          // Circular badge above score
+          var badgeY = topBarY - 14 - scoreSize - 16 - badgeR;
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.08)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 4;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(cx, badgeY, badgeR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          var ico = loadedIcons[i];
+          if (ico) {
+            var isz = badgeR * 1.15;
+            ctx.drawImage(ico, cx - isz / 2, badgeY - isz / 2, isz, isz);
+          }
+
+          // Rotated X-axis label
+          ctx.save();
+          ctx.translate(cx, chartBottom + 22);
+          ctx.rotate(-0.68);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#515154';
+          ctx.font = '600 ' + labelSize + 'px "SF Pro Display", -apple-system, sans-serif';
+          ctx.fillText(d.name, 0, 0);
+          ctx.restore();
+        });
+
+        // Bottom Summary Pill
+        var pillH = Math.round(pad * 0.95);
+        var pillY = H - pad * 0.5 - pillH - Math.round(pad * 0.38);
+        ctx.fillStyle = '#ffffff';
+        roundRectPath(ctx, innerX, pillY, innerW, pillH, 24);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#1d1d1f';
+        ctx.font = '600 ' + Math.round(pillH * 0.32) + 'px "SF Pro Display", -apple-system, sans-serif';
+        var footText = currentMode === 'silicon'
+          ? 'Valrend v18 Silicon: 1.25 ns Go L1 Gate (800M checks/sec) vs. 850 ms LLM Judge'
+          : 'Claude Fable 5.2: $103,215/mo -> $' + (currentMode === 'wire' ? '2,033' : '321') + '/mo (-99.7% Saved)';
+        ctx.fillText(footText, innerX + 28, pillY + pillH / 2);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0071e3';
+        ctx.font = '700 ' + Math.round(pillH * 0.30) + 'px "SF Pro Display", -apple-system, sans-serif';
+        ctx.fillText('HRL International Pvt. Ltd.', innerX + innerW - 28, pillY + pillH / 2);
+
+        var link = document.createElement('a');
+        link.download = 'valrend-v18-' + currentMode + '-' + exportCfg.tag.replace(':', 'x') + '-' + W + 'x' + H + '.png';
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+      } finally {
+        btn.disabled = false;
+        lbl.textContent = prevText;
+      }
     }
   </script>
 </body>
