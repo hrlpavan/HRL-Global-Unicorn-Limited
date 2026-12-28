@@ -362,19 +362,32 @@
       margin-bottom: 7px;
       white-space: nowrap;
     }
-    .col-bar {
+    .col-bar-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
       width: 100%;
-      max-width: 44px;
+      max-width: 52px;
+    }
+    .col-bar {
+      flex: 1;
       height: 0px;
-      background: var(--contra-bar);
-      border-radius: 7px 7px 2px 2px;
+      border-radius: 6px 6px 2px 2px;
       transition: height 0.65s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
     }
-    .contra-col.active .col-bar {
+    .col-bar.before {
+      background: #c7c7cc;
+    }
+    .col-bar.after {
       background: var(--apple-blue);
     }
-    .contra-col:hover .col-bar {
-      background: var(--contra-bar-hover);
+    .contra-col:hover .col-bar.before {
+      background: #aeaeb2;
+    }
+    .contra-col:hover .col-bar.after,
+    .contra-col.active .col-bar.after {
+      background: #005bb5;
     }
     .col-xaxis-label {
       position: absolute;
@@ -699,16 +712,22 @@
       </div>
 
       <div class="contra-subtitle-row">
-        <div class="contra-subtitle" id="boardSubtitle">Monthly dollars saved per AI model using Valrend</div>
+        <div class="contra-subtitle" id="boardSubtitle">Before vs. After monthly cost per AI model (10k sessions/mo)</div>
         <div class="segmented-control" role="tablist" aria-label="Leaderboard Metric">
-          <button class="seg-btn active" onclick="renderLeaderboard('saved', this)">$ Saved / Mo</button>
-          <button class="seg-btn" onclick="renderLeaderboard('pct', this)">% Cost Cut</button>
+          <button class="seg-btn active" onclick="renderLeaderboard('full', this)">Engine Mode</button>
+          <button class="seg-btn" onclick="renderLeaderboard('wire', this)">Wire Mode</button>
           <button class="seg-btn" onclick="renderLeaderboard('silicon', this)">Security Speed</button>
         </div>
       </div>
-      <p class="contra-helper" id="boardHelper">
-        Click any bar below to inspect the exact Before vs. After monthly API bill for that model.
-      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+        <p class="contra-helper" id="boardHelper" style="margin-bottom: 0;">
+          Each model shows its Before (gray) and After (blue) bar side-by-side. Click any model for exact numbers.
+        </p>
+        <div class="legend-row" style="margin-bottom: 0;">
+          <span><i class="legend-dot" style="background:#c7c7cc;"></i>Before (Without Valrend)</span>
+          <span><i class="legend-dot" style="background:#0071e3;"></i>After (With Valrend)</span>
+        </div>
+      </div>
 
       <div class="contra-scroll">
         <div class="contra-chart" id="contraChart"></div>
@@ -849,8 +868,12 @@
       { name: "C++20 Core", icon: "silicon", val: 53.5, label: "18.7 ns", desc: "53.5 Million checks/sec (Python FFI Bridge)" }
     ];
 
-    var currentMode = 'saved';
+    var currentMode = 'full';
     var selectedIdx = 0;
+
+    function fmtK(n) {
+      return n >= 1000 ? '$' + (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : '$' + n;
+    }
 
     function updateInspector(idx) {
       selectedIdx = idx;
@@ -863,17 +886,18 @@
         var s = siliconBoard[idx];
         insp.innerHTML =
           '<div><strong>' + s.name + '</strong> <span style="color:#6e6e73;">&middot; ' + s.desc + '</span></div>' +
-          '<div class="inspector-stats"><span>Check Time: <strong>' + s.label + '</strong></span><span>Traditional LLM Judge: <strong>850,000,000 ns</strong></span></div>';
+          '<div class="inspector-stats"><span>Before (LLM Judge): <strong>850 ms</strong></span><span>After (Valrend): <strong style="color:#0071e3;">' + s.label + '</strong></span></div>';
       } else {
         var m = modelsBoard[idx];
-        var saved = m.base - m.full;
+        var afterVal = currentMode === 'wire' ? m.wire : m.full;
+        var saved = m.base - afterVal;
         var pct = ((saved / m.base) * 100).toFixed(1);
         insp.innerHTML =
           '<div><strong>' + m.name + '</strong> <span style="color:#6e6e73;">(10,000 heavy sessions/mo)</span></div>' +
           '<div class="inspector-stats">' +
-            '<span>Without Valrend: <strong>$' + m.base.toLocaleString() + '</strong></span>' +
-            '<span>With Valrend: <strong style="color:#0071e3;">$' + m.full.toLocaleString() + '</strong></span>' +
-            '<span>Saved: <strong style="color:#16a34a;">$' + saved.toLocaleString() + ' (' + pct + '%)</strong></span>' +
+            '<span>Before: <strong>$' + m.base.toLocaleString() + '</strong></span>' +
+            '<span>After: <strong style="color:#0071e3;">$' + afterVal.toLocaleString() + '</strong></span>' +
+            '<span>Saved: <strong style="color:#16a34a;">$' + saved.toLocaleString() + ' (-' + pct + '%)</strong></span>' +
           '</div>';
       }
     }
@@ -891,47 +915,38 @@
       var maxBarPx = 200;
 
       if (mode === 'silicon') {
-        sub.textContent = "How fast Valrend checks each AI tool call (higher bar = faster)";
-        helper.textContent = "Click any bar to compare Valrend's nanosecond hardware checks against a standard 850 ms AI guardrail.";
+        sub.textContent = "Before (850 ms LLM Judge) vs. After (Valrend nanosecond security check)";
+        helper.textContent = "Gray = 850 ms standard guardrail. Blue = Valrend nanosecond hardware check (smaller bar = faster).";
         chart.innerHTML = siliconBoard.map(function(d, i) {
-          var h = Math.max(28, Math.round((d.val / 800) * maxBarPx));
           return (
             '<div class="contra-col ' + (i === 0 ? 'active' : '') + '" onclick="updateInspector(' + i + ')">' +
               '<div class="col-icon-badge">' + iconSvg(d.icon) + '</div>' +
-              '<div class="col-score">' + d.label + '</div>' +
-              '<div class="col-bar" data-h="' + h + 'px"></div>' +
-              '<div class="col-xaxis-label">' + d.name + '</div>' +
-            '</div>'
-          );
-        }).join('');
-      } else if (mode === 'pct') {
-        sub.textContent = "Percentage of monthly AI API cost eliminated by Valrend";
-        helper.textContent = "Click any model to see its exact Before vs. After monthly cost.";
-        chart.innerHTML = modelsBoard.map(function(d, i) {
-          var pct = ((d.base - d.full) / d.base) * 100;
-          var h = Math.max(30, Math.round(((pct - 95) / 5) * maxBarPx));
-          return (
-            '<div class="contra-col ' + (i === 0 ? 'active' : '') + '" onclick="updateInspector(' + i + ')">' +
-              '<div class="col-icon-badge">' + iconSvg(d.icon) + '</div>' +
-              '<div class="col-score">-' + pct.toFixed(1) + '%</div>' +
-              '<div class="col-bar" data-h="' + h + 'px"></div>' +
+              '<div class="col-score" style="color:#0071e3;">' + d.label + '</div>' +
+              '<div class="col-bar-pair">' +
+                '<div class="col-bar before" data-h="' + maxBarPx + 'px" title="Before: 850 ms"></div>' +
+                '<div class="col-bar after" data-h="8px" title="After: ' + d.label + '"></div>' +
+              '</div>' +
               '<div class="col-xaxis-label">' + d.name + '</div>' +
             '</div>'
           );
         }).join('');
       } else {
-        sub.textContent = "Monthly dollars saved per AI model using Valrend (10k sessions/mo)";
-        helper.textContent = "Click any bar to inspect the exact Before vs. After monthly API bill for that model.";
-        var maxSaved = modelsBoard[0].base - modelsBoard[0].full;
+        var modeLabel = mode === 'wire' ? 'Wire Mode (Closed APIs)' : 'Engine Mode (Full Optimization)';
+        sub.textContent = "Before vs. After monthly API cost (" + modeLabel + ")";
+        helper.textContent = "Gray = monthly cost without Valrend. Blue = monthly cost with Valrend. Click any model for details.";
+        var maxBase = modelsBoard[0].base;
         chart.innerHTML = modelsBoard.map(function(d, i) {
-          var saved = d.base - d.full;
-          var h = Math.max(24, Math.round((saved / maxSaved) * maxBarPx));
-          var kLabel = saved >= 1000 ? '$' + (saved / 1000).toFixed(1) + 'K' : '$' + saved;
+          var afterVal = mode === 'wire' ? d.wire : d.full;
+          var hBefore = Math.max(16, Math.round((d.base / maxBase) * maxBarPx));
+          var hAfter = Math.max(7, Math.round((afterVal / maxBase) * maxBarPx));
           return (
             '<div class="contra-col ' + (i === 0 ? 'active' : '') + '" onclick="updateInspector(' + i + ')">' +
               '<div class="col-icon-badge">' + iconSvg(d.icon) + '</div>' +
-              '<div class="col-score">' + kLabel + '</div>' +
-              '<div class="col-bar" data-h="' + h + 'px"></div>' +
+              '<div class="col-score">' + fmtK(d.base) + ' &rarr; <span style="color:#0071e3;">' + fmtK(afterVal) + '</span></div>' +
+              '<div class="col-bar-pair">' +
+                '<div class="col-bar before" data-h="' + hBefore + 'px" title="Before: $' + d.base.toLocaleString() + '"></div>' +
+                '<div class="col-bar after" data-h="' + hAfter + 'px" title="After: $' + afterVal.toLocaleString() + '"></div>' +
+              '</div>' +
               '<div class="col-xaxis-label">' + d.name + '</div>' +
             '</div>'
           );
@@ -1004,7 +1019,7 @@
       readout.innerHTML = '<strong>' + pt.id + ' &middot; ' + pt.val + '</strong><span style="color:#6e6e73">' + pt.note + '</span>';
     }
 
-    renderLeaderboard('saved');
+    renderLeaderboard('full');
     renderTokenBars();
     selectLatency(5);
   </script>
