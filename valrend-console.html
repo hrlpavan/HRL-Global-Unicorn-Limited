@@ -156,6 +156,59 @@
       background: #0062c4;
     }
 
+    /* AffectUI GridBackground */
+    .affect-grid-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .affect-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 15%, #000 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-band > *:not(.affect-grid-bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* AffectUI TextReveal */
+    @keyframes affectReveal {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+    .affect-reveal {
+      animation: affectReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .affect-delay-1 { animation-delay: 0.08s; }
+    .affect-delay-2 { animation-delay: 0.16s; }
+    .affect-delay-3 { animation-delay: 0.24s; }
+
+    /* AffectUI Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Apple Hero */
     .hero-band {
       max-width: 1080px;
@@ -313,6 +366,8 @@
     /* Vertical Column Leaderboard Chart */
     .contra-scroll {
       overflow-x: auto;
+      overflow-y: visible;
+      padding-top: 8px;
       padding-bottom: 8px;
     }
     .contra-chart {
@@ -321,8 +376,8 @@
       justify-content: space-between;
       gap: 12px;
       min-width: 780px;
-      height: 340px;
-      padding: 44px 8px 98px;
+      height: 390px;
+      padding: 64px 10px 102px;
       position: relative;
     }
     .contra-col {
@@ -671,32 +726,33 @@
     </div>
   </nav>
 
-  <!-- Minimal Hero -->
-  <section class="hero-band">
-    <div class="hero-eyebrow">Valrend v18 (Og-118) &middot; AI Agent Security &amp; Cost Optimizer</div>
-    <h1 class="hero-title">Faster AI Agents.<br/>99% Lower API Bills.</h1>
-    <p class="hero-sub">
+  <!-- Minimal Hero with AffectUI Grid & TextReveal -->
+  <section class="hero-band affect-grid-wrap">
+    <div class="affect-grid-bg" aria-hidden="true"></div>
+    <div class="hero-eyebrow affect-reveal">Valrend v18 (Og-118) &middot; AI Agent Security &amp; Cost Optimizer</div>
+    <h1 class="hero-title affect-reveal affect-delay-1">Faster AI Agents.<br/>99% Lower API Bills.</h1>
+    <p class="hero-sub affect-reveal affect-delay-2">
       Valrend sits between your AI coding agent and its tools. It blocks data-leak attacks in nanoseconds (instead of slow 850 ms checks) and removes duplicate files and tool bloat before sending prompts to the AI.
     </p>
 
-    <div class="hero-metrics">
+    <div class="hero-metrics affect-reveal affect-delay-3">
       <div class="metric-item">
-        <div class="metric-num">1.25 ns</div>
+        <div class="metric-num" data-ticker="1.25" data-decimals="2" data-suffix=" ns">1.25 ns</div>
         <div class="metric-lbl">Security Check Speed</div>
         <div class="metric-hint">vs. 850 ms traditional checks</div>
       </div>
       <div class="metric-item">
-        <div class="metric-num">-99.7%</div>
+        <div class="metric-num" data-ticker="99.7" data-decimals="1" data-prefix="-" data-suffix="%">-99.7%</div>
         <div class="metric-lbl">Max Monthly Cost Cut</div>
         <div class="metric-hint">Strips repeated prompt bloat</div>
       </div>
       <div class="metric-item">
-        <div class="metric-num">20 / 20</div>
+        <div class="metric-num" data-ticker="20" data-decimals="0" data-suffix=" / 20">20 / 20</div>
         <div class="metric-lbl">Red-Team Tests Passed</div>
         <div class="metric-hint">0 bytes of secrets leaked</div>
       </div>
       <div class="metric-item">
-        <div class="metric-num">300 / 300</div>
+        <div class="metric-num" data-ticker="300" data-decimals="0" data-suffix=" / 300">300 / 300</div>
         <div class="metric-lbl">Cross-Language Match</div>
         <div class="metric-hint">Identical in Py, Go, Rust, Swift</div>
       </div>
@@ -704,7 +760,7 @@
   </section>
 
   <!-- Contra Labs Style Vertical Column Leaderboard Graph -->
-  <section class="leaderboard-band" id="leaderboard">
+  <section class="leaderboard-band scroll-reveal" id="leaderboard">
     <div class="contra-board">
       <div class="contra-top">
         <div class="contra-brand-lockup">
@@ -924,7 +980,7 @@
       var sub = document.getElementById('boardSubtitle');
       var helper = document.getElementById('boardHelper');
       var chart = document.getElementById('contraChart');
-      var maxBarPx = 200;
+      var maxBarPx = 180;
 
       if (mode === 'silicon') {
         sub.textContent = "Before (850 ms LLM Judge) vs. After (Valrend nanosecond security check)";
@@ -967,8 +1023,11 @@
 
       updateInspector(0);
       requestAnimationFrame(function() {
-        chart.querySelectorAll('.col-bar').forEach(function(bar) {
-          bar.style.height = bar.getAttribute('data-h');
+        chart.querySelectorAll('.contra-col').forEach(function(col, idx) {
+          col.querySelectorAll('.col-bar').forEach(function(bar) {
+            bar.style.transitionDelay = (idx * 35) + 'ms';
+            bar.style.height = bar.getAttribute('data-h');
+          });
         });
       });
     }
@@ -1034,6 +1093,38 @@
     renderLeaderboard('full');
     renderTokenBars();
     selectLatency(5);
+
+    /* AffectUI NumberTicker */
+    document.querySelectorAll('[data-ticker]').forEach(function(el) {
+      var target = parseFloat(el.getAttribute('data-ticker'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var prefix = el.getAttribute('data-prefix') || '';
+      var suffix = el.getAttribute('data-suffix') || '';
+      var start = performance.now();
+      var dur = 950;
+      function tick(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
+    /* AffectUI ScrollReveal */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.scroll-reveal').forEach(function(el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.scroll-reveal').forEach(function(el) { el.classList.add('in-view'); });
+    }
   </script>
 </body>
 </html>
