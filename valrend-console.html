@@ -1335,21 +1335,42 @@
         ctx.fillStyle = '#6e6e73';
         ctx.fillText('After (With Valrend)', afterLegX + 30, legY);
 
-        // Chart Area (Auto-scaled to aspect ratio with zero overlap)
-        var chartTop = legY + legSize * 2.8;
-        var chartBottom = H - pad * (isPortrait ? 3.1 : 2.8);
-        var maxBarH = chartBottom - chartTop - Math.round(H * 0.11);
-        var colW = innerW / items.length;
-        var barW = Math.min(Math.round(colW * 0.34), 68);
+        // Bottom Summary Pill (compute first so chartBottom sits cleanly above it)
+        var pillH = Math.round(Math.min(W, H) * 0.062);
+        var pillY = H - pad * 0.5 - pillH - Math.round(pad * 0.32);
+
+        // Compute exact rotated label height & left overhang across all items
+        var colWEst = innerW / items.length;
+        var labelSize = Math.max(16, Math.min(28, Math.round(colWEst * (isPortrait ? 0.115 : 0.105))));
+        ctx.font = '600 ' + labelSize + 'px "SF Pro Display", -apple-system, sans-serif';
+        var maxLabelW = 0;
+        items.forEach(function(d) {
+          var w = ctx.measureText(d.name).width;
+          if (w > maxLabelW) maxLabelW = w;
+        });
+        var rotAngle = 0.65;
+        var labelDrop = Math.ceil(maxLabelW * Math.sin(rotAngle)) + 34;
+        var firstLabelW = ctx.measureText(items[0].name).width;
+        var leftOverhang = Math.max(0, Math.ceil(firstLabelW * Math.cos(rotAngle)) - Math.round(colWEst * 0.42));
+
+        var chartInnerX = innerX + leftOverhang;
+        var chartInnerW = innerW - leftOverhang;
+        var colW = chartInnerW / items.length;
+
+        var barW = Math.min(Math.round(colW * 0.34), 64);
         var gap = Math.max(6, Math.round(barW * 0.16));
-        var badgeR = Math.min(Math.round(colW * 0.22), isPortrait ? 36 : 32);
-        var labelSize = Math.max(18, Math.round(colW * (isPortrait ? 0.12 : 0.11)));
-        var baseScoreSize = Math.max(16, Math.round(colW * (isPortrait ? 0.105 : 0.095)));
+        var badgeR = Math.min(Math.round(colW * 0.21), isPortrait ? 34 : 30);
+        var baseScoreSize = Math.max(15, Math.round(colW * (isPortrait ? 0.10 : 0.092)));
+
+        var chartTop = legY + legSize * 2.5;
+        var chartBottom = pillY - labelDrop - 24;
+        var topReserve = 14 + baseScoreSize + 16 + badgeR * 2 + 18;
+        var maxBarH = Math.max(80, chartBottom - chartTop - topReserve);
 
         var maxBase = currentMode === 'silicon' ? 800 : modelsBoard[0].base;
 
         items.forEach(function(d, i) {
-          var cx = innerX + colW * i + colW / 2;
+          var cx = chartInnerX + colW * i + colW / 2;
           var hBefore, hAfter, scoreStr;
           if (currentMode === 'silicon') {
             hBefore = maxBarH;
@@ -1409,8 +1430,8 @@
 
           // Rotated X-axis label
           ctx.save();
-          ctx.translate(cx, chartBottom + 22);
-          ctx.rotate(-0.68);
+          ctx.translate(cx, chartBottom + 20);
+          ctx.rotate(-rotAngle);
           ctx.textAlign = 'right';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = '#515154';
@@ -1419,9 +1440,7 @@
           ctx.restore();
         });
 
-        // Bottom Summary Pill
-        var pillH = Math.round(pad * 0.95);
-        var pillY = H - pad * 0.5 - pillH - Math.round(pad * 0.38);
+        // Draw Bottom Summary Pill
         ctx.fillStyle = '#ffffff';
         roundRectPath(ctx, innerX, pillY, innerW, pillH, 24);
         ctx.fill();
