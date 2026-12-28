@@ -1013,11 +1013,11 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center;">
-          <a href="mailto:hrlinternationalprivatelimited@gmail.com?subject=Request%20to%20Buy%20Valrend%20v18%20(Whop%20Link)&body=Hey%2C%20I%20need%20Valrend%20v18.%20Please%20send%20me%20the%20Whop%20product%20link%20to%20buy." onclick="return openBuyMail(this);" class="export-btn" style="padding: 12px 24px; font-size: 14px; text-decoration: none;">
+          <a href="mailto:contact@valrend.com?subject=Request%20to%20Buy%20Valrend%20v18%20(Whop%20Link)&body=Hey%2C%20I%20need%20Valrend%20v18.%20Please%20send%20me%20the%20Whop%20product%20link%20to%20buy." onclick="return openBuyMail(this);" class="export-btn" style="padding: 12px 24px; font-size: 14px; text-decoration: none;">
             <span>Request Whop Buy Link via Email &rarr;</span>
           </a>
           <button type="button" onclick="copySupportEmail(this)" class="ratio-pill" style="padding: 11px 18px; font-size: 13px;">
-            Copy Email (hrlinternationalprivatelimited@gmail.com)
+            Copy Email (contact@valrend.com)
           </button>
         </div>
       </div>
@@ -1798,14 +1798,14 @@
       var tier = document.getElementById('buyTier').value || 'Individual License';
       var greeting = name ? ('Hey, I am ' + name + '. ') : 'Hey, ';
       var body = greeting + 'I need Valrend v18 (' + tier + '). Please send me the Whop product link to buy.';
-      linkEl.href = 'mailto:hrlinternationalprivatelimited@gmail.com?subject=' +
+      linkEl.href = 'mailto:contact@valrend.com?subject=' +
         encodeURIComponent('Request to Buy Valrend v18 (' + tier + ')') +
         '&body=' + encodeURIComponent(body);
       return true;
     }
 
     function copySupportEmail(btn) {
-      var email = 'hrlinternationalprivatelimited@gmail.com';
+      var email = 'contact@valrend.com';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function() {
           var prev = btn.textContent;
