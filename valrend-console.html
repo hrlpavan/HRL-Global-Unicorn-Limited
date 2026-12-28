@@ -1632,18 +1632,18 @@
         return drawLink({ x: centerX + routerR + 2, y: centerY + (idx - 1) * 14 }, { x: rightX, y: n.y }, col);
       });
 
-      // Draw Endpoint Nodes
+      // Draw Endpoint Nodes (Apple-clean neutral elevation, zero colored AI glow)
       function drawEndpoint(x, y, title, sub, active, accent) {
         ctx.save();
-        ctx.shadowColor = active ? accent : 'rgba(0,0,0,0.04)';
-        ctx.shadowBlur = active ? 16 : 10;
-        ctx.shadowOffsetY = 3;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.05)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 2;
         ctx.fillStyle = '#ffffff';
         roundRectPath(ctx, x, y - endH / 2, endW, endH, 12);
         ctx.fill();
         ctx.restore();
-        ctx.strokeStyle = active ? accent : 'rgba(0,0,0,0.09)';
-        ctx.lineWidth = active ? 1.6 : 1;
+        ctx.strokeStyle = active ? accent : 'rgba(0, 0, 0, 0.09)';
+        ctx.lineWidth = active ? 1.5 : 1;
         ctx.stroke();
 
         ctx.textAlign = 'left';
@@ -1667,27 +1667,28 @@
         drawEndpoint(rightX, n.y, n.label, n.sub, act, acc);
       });
 
-      // Center Router Node (Valrend Edge)
+      // Center Router Node (Valrend Edge — crisp Apple hardware circle, zero neon glow)
       var routerAccent = phase === 1 ? '#d1002d' : (phase === 2 ? '#16a34a' : '#0071e3');
       var pulsePhase = (t % 2) / 2;
       if (pulsePhase > 0.35 && pulsePhase < 0.75) {
-        var pr = routerR + (pulsePhase - 0.35) * 45;
+        var pr = routerR + (pulsePhase - 0.35) * 34;
         ctx.save();
-        ctx.strokeStyle = routerAccent;
-        ctx.globalAlpha = Math.max(0, 0.35 * (1 - (pulsePhase - 0.35) / 0.4));
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.14)';
+        ctx.globalAlpha = Math.max(0, 0.5 * (1 - (pulsePhase - 0.35) / 0.4));
+        ctx.lineWidth = 1.25;
         ctx.beginPath(); ctx.arc(centerX, centerY, pr, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
 
       ctx.save();
-      ctx.shadowColor = routerAccent;
-      ctx.shadowBlur = 20;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.07)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 4;
       ctx.fillStyle = '#ffffff';
       ctx.beginPath(); ctx.arc(centerX, centerY, routerR, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
       ctx.strokeStyle = routerAccent;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.75;
       ctx.stroke();
 
       ctx.textAlign = 'center';
