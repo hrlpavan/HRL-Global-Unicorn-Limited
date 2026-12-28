@@ -920,22 +920,22 @@
       </div>
 
       <div class="graph-split">
-        <!-- Left Graph: Live OS-Pipe Compression -->
+        <!-- Left Graph: Simple Token Reduction -->
         <div class="graph-card">
-          <div class="section-eyebrow">1. Removing Duplicate Tokens</div>
-          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px;">Tokens Sent Per Action</h3>
+          <div class="section-eyebrow">1. Smaller Prompts</div>
+          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px;">Data Sent Per Step</h3>
           <div class="legend-row">
-            <span><i class="legend-dot" style="background:#c7c7cc;"></i>Without Valrend (Raw)</span>
-            <span><i class="legend-dot" style="background:#0071e3;"></i>With Valrend (Compressed)</span>
+            <span><i class="legend-dot" style="background:#c7c7cc;"></i>Normal</span>
+            <span><i class="legend-dot" style="background:#0071e3;"></i>With Valrend</span>
           </div>
           <div class="token-bars" id="tokenCompressionBars"></div>
         </div>
 
         <!-- Right Graph: Latency Trajectory SVG -->
         <div class="graph-card">
-          <div class="section-eyebrow">2. Security Check Speed</div>
-          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px;">Guardrail Latency (v1.0 &rarr; v18)</h3>
-          <p style="font-size: 13px; color: #6e6e73; margin-bottom: 10px;">Click any version below to see how security check delay dropped from 850 ms to 1.25 ns.</p>
+          <div class="section-eyebrow">2. Faster Checks</div>
+          <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px;">Security Check Time</h3>
+          <p style="font-size: 13px; color: #6e6e73; margin-bottom: 10px;">From 850 ms standard checks down to 1.25 ns.</p>
           <div class="svg-graph-wrap">
             <svg viewBox="0 0 440 165" aria-label="Latency Trajectory Graph">
               <defs>
@@ -1145,10 +1145,10 @@
     }
 
     var tokenSteps = [
-      { label: "Listing 25 AI Tools (Schemas)", raw: 4003, opt: 400, cut: "90.0% smaller" },
-      { label: "First File Read (Code Outline)", raw: 42017, opt: 1579, cut: "96.2% smaller" },
-      { label: "Repeated File Read (Cached)", raw: 42017, opt: 105, cut: "99.8% smaller" },
-      { label: "Full Multi-Step Coding Session", raw: 15712, opt: 1845, cut: "88.3% smaller" }
+      { label: "Tool List", raw: 4003, opt: 400, cut: "90% less" },
+      { label: "Reading a File", raw: 42017, opt: 1579, cut: "96% less" },
+      { label: "Re-reading a File", raw: 42017, opt: 105, cut: "99.8% less" },
+      { label: "Full Coding Session", raw: 15712, opt: 1845, cut: "88% less" }
     ];
 
     function renderTokenBars() {
@@ -1159,7 +1159,7 @@
           '<div>' +
             '<div class="token-group-head">' +
               '<span>' + s.label + '</span>' +
-              '<span class="token-cut">' + s.raw.toLocaleString() + ' &rarr; ' + s.opt.toLocaleString() + ' tok (' + s.cut + ')</span>' +
+              '<span class="token-cut">' + s.cut + '</span>' +
             '</div>' +
             '<div class="dual-track">' +
               '<div class="track-line"><div class="track-raw" style="width: 100%"></div></div>' +
