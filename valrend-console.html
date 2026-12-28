@@ -59,10 +59,12 @@
     :root {
       --apple-bg: #ffffff;
       --apple-surface: #f5f5f7;
+      --contra-card: #f7f7f8;
+      --contra-bar: #dcdce0;
+      --contra-bar-hover: #0071e3;
       --apple-text: #1d1d1f;
       --apple-muted: #6e6e73;
       --apple-blue: #0071e3;
-      --apple-green: #16a34a;
       --apple-border: rgba(0, 0, 0, 0.08);
       --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
@@ -101,7 +103,7 @@
     }
     .apple-nav-inner {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1120px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -155,9 +157,9 @@
 
     /* Apple Hero */
     .hero-band {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 72px 22px 56px;
+      padding: 64px 22px 44px;
       text-align: center;
     }
     .hero-eyebrow {
@@ -168,31 +170,30 @@
       margin-bottom: 10px;
     }
     .hero-title {
-      font-size: clamp(38px, 6.5vw, 64px);
+      font-size: clamp(36px, 6vw, 60px);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.05;
       color: var(--apple-text);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .hero-sub {
-      font-size: clamp(17px, 2.4vw, 21px);
+      font-size: clamp(16px, 2.2vw, 20px);
       font-weight: 400;
       color: var(--apple-muted);
       max-width: 700px;
-      margin: 0 auto 36px;
+      margin: 0 auto 32px;
       letter-spacing: -0.01em;
       line-height: 1.4;
     }
 
-    /* Minimal Apple Hero Metrics */
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       max-width: 880px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 24px;
       background: var(--apple-surface);
       border-radius: 24px;
     }
@@ -204,7 +205,7 @@
       text-align: center;
     }
     .metric-num {
-      font-size: clamp(26px, 4vw, 36px);
+      font-size: clamp(24px, 3.8vw, 34px);
       font-weight: 700;
       letter-spacing: -0.03em;
       color: var(--apple-text);
@@ -217,26 +218,191 @@
       margin-top: 4px;
     }
 
+    /* Contra Labs Style Leaderboard Container */
+    .leaderboard-band {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 22px 64px;
+    }
+    .contra-board {
+      background: var(--contra-card);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 24px;
+      padding: 28px 32px 24px;
+    }
+    .contra-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .contra-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contra-brand-lockup img {
+      height: 24px;
+      width: auto;
+    }
+    .contra-brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--apple-text);
+    }
+    .contra-meta-right {
+      text-align: right;
+      font-size: 12px;
+      color: var(--apple-muted);
+      line-height: 1.35;
+    }
+    .contra-subtitle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .contra-subtitle {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--apple-text);
+      letter-spacing: -0.01em;
+    }
+
+    /* Apple Segmented Control */
+    .segmented-control {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.06);
+      padding: 3px;
+      border-radius: 980px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 980px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--apple-muted);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--apple-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Vertical Column Leaderboard Chart */
+    .contra-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .contra-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 780px;
+      height: 360px;
+      padding: 48px 8px 98px;
+      position: relative;
+    }
+    .contra-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+    .col-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 7px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .contra-col:hover .col-icon-badge {
+      transform: translateY(-2px);
+      border-color: rgba(0, 113, 227, 0.35);
+    }
+    .col-score {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--apple-text);
+      margin-bottom: 7px;
+      white-space: nowrap;
+    }
+    .col-bar {
+      width: 100%;
+      max-width: 44px;
+      height: 0px;
+      background: var(--contra-bar);
+      border-radius: 7px 7px 2px 2px;
+      transition: height 0.65s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+    .contra-col.highlight .col-bar {
+      background: #1d1d1f;
+    }
+    .contra-col:hover .col-bar {
+      background: var(--contra-bar-hover);
+    }
+    .col-xaxis-label {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translate(-100%, 0) rotate(-42deg);
+      transform-origin: top right;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--apple-muted);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .contra-col:hover .col-xaxis-label,
+    .contra-col.highlight .col-xaxis-label {
+      color: var(--apple-text);
+      font-weight: 600;
+    }
+    .contra-footer-url {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--apple-muted);
+      margin-top: 10px;
+    }
+
     /* Alternating Apple Sections */
     .band-surface {
       background: var(--apple-surface);
-      padding: 72px 22px;
+      padding: 68px 22px;
     }
     .band-white {
       background: var(--apple-bg);
-      padding: 72px 22px;
+      padding: 68px 22px;
     }
     .band-inner {
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
     }
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
     .section-eyebrow {
       font-size: 12px;
@@ -247,132 +413,31 @@
       margin-bottom: 6px;
     }
     .section-title {
-      font-size: clamp(28px, 4.5vw, 40px);
+      font-size: clamp(26px, 4vw, 38px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.1;
       color: var(--apple-text);
     }
-    .section-desc {
-      font-size: 15px;
-      color: var(--apple-muted);
-      max-width: 560px;
-      margin-top: 8px;
-    }
 
-    /* Apple Segmented Control */
-    .segmented-control {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.05);
-      padding: 3px;
-      border-radius: 980px;
-      gap: 2px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 16px;
-      border-radius: 980px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--apple-muted);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
-    }
-    .seg-btn.active {
-      background: #ffffff;
-      color: var(--apple-text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Graph Card */
-    .graph-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-    }
-    .band-white .graph-card {
-      background: var(--apple-surface);
-      box-shadow: none;
-    }
-
-    /* Horizontal Animated Bar Graph */
-    .bar-chart {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 155px 1fr 125px;
-      align-items: center;
-      gap: 16px;
-    }
-    @media (max-width: 640px) {
-      .bar-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-    .bar-label {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--apple-text);
-    }
-    .bar-label span {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--apple-muted);
-    }
-    .bar-track {
-      height: 12px;
-      background: rgba(0, 0, 0, 0.06);
-      border-radius: 980px;
-      overflow: hidden;
-      position: relative;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 980px;
-      background: linear-gradient(90deg, #0071e3, #34d399);
-      width: 0%;
-      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .bar-fill.baseline {
-      background: #d2d2d7;
-    }
-    .bar-fill.silicon {
-      background: linear-gradient(90deg, #1d1d1f, #0071e3);
-    }
-    .bar-stat {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--apple-text);
-    }
-    .bar-stat em {
-      font-style: normal;
-      color: var(--apple-green);
-      margin-left: 6px;
-      font-size: 11.5px;
-    }
-
-    /* Two-Column Minimal Graph Grid */
     .graph-split {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
     }
+    .graph-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    }
 
-    /* Token Compression Bar Graph */
+    /* Token Compression Bars */
     .token-bars {
       display: flex;
       flex-direction: column;
       gap: 18px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .token-group-head {
       display: flex;
@@ -430,7 +495,7 @@
     .lat-pill {
       padding: 5px 11px;
       border-radius: 980px;
-      background: #ffffff;
+      background: var(--apple-surface);
       border: 1px solid var(--apple-border);
       font-size: 11.5px;
       font-weight: 600;
@@ -446,7 +511,7 @@
     .lat-readout {
       margin-top: 14px;
       padding: 12px 16px;
-      background: #ffffff;
+      background: var(--apple-surface);
       border-radius: 14px;
       font-size: 13px;
       color: var(--apple-text);
@@ -467,10 +532,6 @@
       background: var(--apple-surface);
       border-radius: 22px;
       padding: 28px;
-    }
-    .band-surface .bento-tile {
-      background: #ffffff;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
     }
     .bento-tag {
       font-size: 11.5px;
@@ -527,8 +588,8 @@
       </a>
       <div class="nav-menu">
         <a href="index.html" class="nav-link">HRL Portal</a>
-        <a href="#frontier-graph" class="nav-link hide-sm">Cost Graph</a>
-        <a href="#silicon-graph" class="nav-link hide-sm">L1 Silicon</a>
+        <a href="#leaderboard" class="nav-link hide-sm">Leaderboard</a>
+        <a href="#compression-graph" class="nav-link hide-sm">Telemetry</a>
         <a href="#v18-proofs" class="nav-link hide-sm">v18 Proofs</a>
         <a href="crypto-console.html" class="nav-link hide-sm">Crypto Console</a>
         <a href="https://leanpub.com/valrend-dqe-og118" target="_blank" rel="noopener noreferrer" class="nav-cta">280p Monograph</a>
@@ -541,7 +602,7 @@
     <div class="hero-eyebrow">Valrend v18 &middot; Gemini Oganesson (Og-118)</div>
     <h1 class="hero-title">Nanosecond Safety.<br/>Zero Token Waste.</h1>
     <p class="hero-sub">
-      Deterministic AI agent firewall and lossless token compression from v1.0 to v18. Proven across 20/20 v18 research proofs, 300/300 cross-language checks, and 280 pages of Deterministic Quotient Engineering.
+      Deterministic AI agent firewall and lossless token compression from v1.0 to v18. Proven across 20/20 v18 research proofs and 300/300 cross-language checks.
     </p>
 
     <div class="hero-metrics">
@@ -564,36 +625,42 @@
     </div>
   </section>
 
-  <!-- Graph 1: Frontier Model Cost Comparison -->
-  <section class="band-surface" id="frontier-graph">
-    <div class="band-inner">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Enterprise Cost Graph</div>
-          <h2 class="section-title">Up to 99.7% lower spend.</h2>
-          <p class="section-desc">Monthly modeled cost across 10,000 heavy 20-step agent sessions.</p>
+  <!-- Contra Labs Style Vertical Column Leaderboard Graph -->
+  <section class="leaderboard-band" id="leaderboard">
+    <div class="contra-board">
+      <div class="contra-top">
+        <div class="contra-brand-lockup">
+          <img src="assets/brands/valrend-eagle.png" alt="Valrend" />
+          <span class="contra-brand-name">VALREND LABS</span>
         </div>
-        <div class="segmented-control" role="tablist" aria-label="Cost Graph Mode">
-          <button class="seg-btn active" onclick="renderFrontierGraph('wire', this)">Wire Mode</button>
-          <button class="seg-btn" onclick="renderFrontierGraph('full', this)">Engine Mode</button>
-          <button class="seg-btn" onclick="renderFrontierGraph('base', this)">Unprotected Base</button>
+        <div class="contra-meta-right">
+          Valrend v18 (Og-118)<br/>Efficiency &amp; L1 Benchmark
         </div>
       </div>
 
-      <div class="graph-card">
-        <div class="bar-chart" id="frontierBarChart"></div>
+      <div class="contra-subtitle-row">
+        <div class="contra-subtitle" id="boardSubtitle">Monthly enterprise spend per 10k sessions (Valrend Engine Mode)</div>
+        <div class="segmented-control" role="tablist" aria-label="Leaderboard Metric">
+          <button class="seg-btn active" onclick="renderLeaderboard('full', this)">Engine Spend ($)</button>
+          <button class="seg-btn" onclick="renderLeaderboard('wire', this)">Wire Spend ($)</button>
+          <button class="seg-btn" onclick="renderLeaderboard('silicon', this)">L1 Speed (M/s)</button>
+        </div>
       </div>
+
+      <div class="contra-scroll">
+        <div class="contra-chart" id="contraChart"></div>
+      </div>
+
+      <div class="contra-footer-url">hrlpavan.github.io/hrl-international-website-/valrend-console.html</div>
     </div>
   </section>
 
-  <!-- Graph 2 & 3: Token Compression + Latency Evolution Curve (v1.0 -> v18) -->
-  <section class="band-white" id="compression-graph">
+  <!-- Graph 2 & 3: Token Compression + Latency Evolution Curve -->
+  <section class="band-surface" id="compression-graph">
     <div class="band-inner">
       <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Measured Telemetry</div>
-          <h2 class="section-title">Every nanosecond and token, proven.</h2>
-        </div>
+        <div class="section-eyebrow">Measured Telemetry</div>
+        <h2 class="section-title">Every nanosecond and token, proven.</h2>
       </div>
 
       <div class="graph-split">
@@ -604,7 +671,7 @@
           <div class="token-bars" id="tokenCompressionBars"></div>
         </div>
 
-        <!-- Right Graph: Latency Trajectory SVG (Base -> v18) -->
+        <!-- Right Graph: Latency Trajectory SVG -->
         <div class="graph-card">
           <div class="section-eyebrow">v1.0 &rarr; v18 Trajectory</div>
           <h3 style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;">Guardrail Latency Curve</h3>
@@ -637,31 +704,12 @@
     </div>
   </section>
 
-  <!-- Graph 4: Polyglot L1 Silicon Benchmarks (1,000,000 frames) -->
-  <section class="band-surface" id="silicon-graph">
-    <div class="band-inner">
-      <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Polyglot L1 Kernels (1,000,000 Frames)</div>
-          <h2 class="section-title">Sub-10 nanosecond enforcement.</h2>
-          <p class="section-desc">Bit-exact across Python, Go, Rust, Swift, ARM64 Assembly, and SystemVerilog RTL.</p>
-        </div>
-      </div>
-
-      <div class="graph-card">
-        <div class="bar-chart" id="siliconBarChart"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Minimal 3-Pillar v18 Architecture & Monograph -->
   <section class="band-white" id="v18-proofs">
     <div class="band-inner">
       <div class="section-head">
-        <div>
-          <div class="section-eyebrow">Valrend v18 &middot; Og-118 Research</div>
-          <h2 class="section-title">Mathematically sealed.</h2>
-        </div>
+        <div class="section-eyebrow">Valrend v18 &middot; Og-118 Research</div>
+        <h2 class="section-title">Mathematically sealed.</h2>
       </div>
 
       <div class="minimal-bento">
@@ -696,40 +744,85 @@
   </footer>
 
   <script>
-    var frontierData = [
-      { name: "Claude Fable 5.2", type: "Closed", base: 103215, wire: 2033, full: 321, wireCut: "-98.0%", fullCut: "-99.7%" },
-      { name: "GPT-6.3 Astra", type: "Closed", base: 67990, wire: 1188, full: 194, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Gemini 4 Neon", type: "Closed", base: 47593, wire: 831, full: 141, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Grok 4.6", type: "Closed", base: 40794, wire: 712, full: 123, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Kimi K3", type: "Open", base: 16318, wire: 285, full: 57, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Qwen3.8-Max", type: "Open", base: 10878, wire: 190, full: 38, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Muse Spark 1.3", type: "Closed", base: 9519, wire: 166, full: 41, wireCut: "-98.3%", fullCut: "-99.6%" },
-      { name: "DeepSeek-V4-Pro", type: "Open", base: 8159, wire: 142, full: 29, wireCut: "-98.3%", fullCut: "-99.7%" },
-      { name: "Mistral 5 Flash", type: "Open", base: 5439, wire: 95, full: 19, wireCut: "-98.3%", fullCut: "-99.7%" }
+    function iconSvg(kind) {
+      if (kind === 'claude') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>';
+      if (kind === 'gpt') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M5 8l14 8M19 8L5 16"/></svg>';
+      if (kind === 'gemini') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="#2563eb"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>';
+      if (kind === 'grok') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2.2"><path d="M4 4l16 16M20 4L4 20"/></svg>';
+      if (kind === 'kimi') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2.3"><path d="M6 4v16M18 4l-9 8 9 8"/></svg>';
+      if (kind === 'qwen') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/></svg>';
+      if (kind === 'deepseek') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#0284c7"/></svg>';
+      if (kind === 'mistral') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="#ea580c"><rect x="4" y="5" width="4" height="4"/><rect x="16" y="5" width="4" height="4"/><rect x="4" y="10" width="16" height="4"/><rect x="4" y="15" width="4" height="4"/><rect x="16" y="15" width="4" height="4"/></svg>';
+      if (kind === 'muse') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2.2"><path d="M3 12c0-3 3-5 5-5s4 5 4 5 2-5 4-5 5 2 5 5-3 5-5 5-4-5-4-5-2 5-4 5-5-2-5-5z"/></svg>';
+      if (kind === 'silicon') return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>';
+      return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>';
+    }
+
+    var modelsBoard = [
+      { name: "Claude Fable 5.2", icon: "claude", full: 321, wire: 2033, highlight: true },
+      { name: "GPT-6.3 Astra", icon: "gpt", full: 194, wire: 1188 },
+      { name: "Gemini 4 Neon", icon: "gemini", full: 141, wire: 831 },
+      { name: "Grok 4.6", icon: "grok", full: 123, wire: 712 },
+      { name: "Kimi K3", icon: "kimi", full: 57, wire: 285 },
+      { name: "Muse Spark 1.3", icon: "muse", full: 41, wire: 166 },
+      { name: "Qwen3.8-Max", icon: "qwen", full: 38, wire: 190 },
+      { name: "DeepSeek-V4-Pro", icon: "deepseek", full: 29, wire: 142 },
+      { name: "Mistral 5 Flash", icon: "mistral", full: 19, wire: 95 }
     ];
 
-    function renderFrontierGraph(mode, btn) {
+    var siliconBoard = [
+      { name: "Go L1 Gate (1.25ns)", icon: "silicon", val: 800, label: "800 M/s", highlight: true },
+      { name: "ARM64 ASM (4.20ns)", icon: "silicon", val: 238, label: "238 M/s" },
+      { name: "Rust L1 (4.95ns)", icon: "silicon", val: 202, label: "202 M/s" },
+      { name: "Swift L1 (5.72ns)", icon: "silicon", val: 175, label: "175 M/s" },
+      { name: "RTL 250MHz (8.00ns)", icon: "silicon", val: 125, label: "125 M/s" },
+      { name: "C++20 L1 (18.7ns)", icon: "silicon", val: 53.5, label: "53.5 M/s" }
+    ];
+
+    function renderLeaderboard(mode, btn) {
       if (btn) {
         document.querySelectorAll('.seg-btn').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
       }
-      var container = document.getElementById('frontierBarChart');
-      var maxVal = mode === 'base' ? 103215 : (mode === 'wire' ? 2033 : 321);
-      container.innerHTML = frontierData.map(function(m) {
-        var val = m[mode];
-        var pct = Math.max(4, Math.round((val / maxVal) * 100));
-        var cut = mode === 'wire' ? m.wireCut : (mode === 'full' ? m.fullCut : '0%');
-        return (
-          '<div class="bar-row">' +
-            '<div class="bar-label">' + m.name + '<span>' + m.type + ' Weights</span></div>' +
-            '<div class="bar-track"><div class="bar-fill ' + (mode === 'base' ? 'baseline' : '') + '" data-width="' + pct + '%"></div></div>' +
-            '<div class="bar-stat">$' + val.toLocaleString() + (mode !== 'base' ? '<em>' + cut + '</em>' : '') + '</div>' +
-          '</div>'
-        );
-      }).join('');
+      var sub = document.getElementById('boardSubtitle');
+      var chart = document.getElementById('contraChart');
+      var maxBarPx = 210;
+
+      if (mode === 'silicon') {
+        sub.textContent = "Throughput (Millions of frames/sec) across Valrend v18 polyglot L1 gates";
+        chart.innerHTML = siliconBoard.map(function(d) {
+          var h = Math.max(26, Math.round((d.val / 800) * maxBarPx));
+          return (
+            '<div class="contra-col ' + (d.highlight ? 'highlight' : '') + '">' +
+              '<div class="col-icon-badge">' + iconSvg(d.icon) + '</div>' +
+              '<div class="col-score">' + d.label + '</div>' +
+              '<div class="col-bar" data-h="' + h + 'px"></div>' +
+              '<div class="col-xaxis-label">' + d.name + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      } else {
+        sub.textContent = mode === 'full'
+          ? "Monthly spend ($) per 10k heavy sessions with Valrend Engine Mode (-99.7% cut)"
+          : "Monthly spend ($) per 10k heavy sessions with Valrend Wire Mode (-98.3% cut)";
+        var maxV = mode === 'full' ? 321 : 2033;
+        chart.innerHTML = modelsBoard.map(function(d) {
+          var val = d[mode];
+          var h = Math.max(24, Math.round((val / maxV) * maxBarPx));
+          return (
+            '<div class="contra-col ' + (d.highlight ? 'highlight' : '') + '">' +
+              '<div class="col-icon-badge">' + iconSvg(d.icon) + '</div>' +
+              '<div class="col-score">$' + val.toLocaleString() + '</div>' +
+              '<div class="col-bar" data-h="' + h + 'px"></div>' +
+              '<div class="col-xaxis-label">' + d.name + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
       requestAnimationFrame(function() {
-        container.querySelectorAll('.bar-fill').forEach(function(el) {
-          el.style.width = el.getAttribute('data-width');
+        chart.querySelectorAll('.col-bar').forEach(function(bar) {
+          bar.style.height = bar.getAttribute('data-h');
         });
       });
     }
@@ -792,37 +885,9 @@
       readout.innerHTML = '<strong>' + pt.id + ' &middot; ' + pt.val + '</strong><span style="color:#6e6e73">' + pt.note + '</span>';
     }
 
-    var siliconKernels = [
-      { name: "Go L1 Gate", sub: "Native Runtime", ns: 1.25 },
-      { name: "ARM64 ASM", sub: "Apple Silicon", ns: 4.20 },
-      { name: "Rust L1 Gate", sub: "Zero-Copy", ns: 4.95 },
-      { name: "Swift L1 Gate", sub: "macOS Native", ns: 5.72 },
-      { name: "SystemVerilog RTL", sub: "250 MHz SmartNIC", ns: 8.00 }
-    ];
-
-    function renderSiliconGraph() {
-      var el = document.getElementById('siliconBarChart');
-      el.innerHTML = siliconKernels.map(function(k) {
-        var pct = Math.round((k.ns / 8.00) * 100);
-        return (
-          '<div class="bar-row">' +
-            '<div class="bar-label">' + k.name + '<span>' + k.sub + '</span></div>' +
-            '<div class="bar-track"><div class="bar-fill silicon" data-width="' + pct + '%"></div></div>' +
-            '<div class="bar-stat">' + k.ns.toFixed(2) + ' ns</div>' +
-          '</div>'
-        );
-      }).join('');
-      requestAnimationFrame(function() {
-        el.querySelectorAll('.bar-fill').forEach(function(bar) {
-          bar.style.width = bar.getAttribute('data-width');
-        });
-      });
-    }
-
-    renderFrontierGraph('wire');
+    renderLeaderboard('full');
     renderTokenBars();
     selectLatency(5);
-    renderSiliconGraph();
   </script>
 </body>
 </html>
