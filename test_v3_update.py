@@ -78,7 +78,7 @@ def main():
     assert not emoji_re.search(vc), "Disallowed emojis found in valrend-console.html"
     assert vc.count("<section") == vc.count("</section>"), "Unbalanced <section> in valrend-console.html"
     assert vc.count("<div") == vc.count("</div>"), "Unbalanced <div> in valrend-console.html"
-    assert "v10.1.12" in vc and "18.70 ns" in vc, "valrend-console.html missing core telemetry"
+    assert "v18" in vc and "1.25 ns" in vc, "valrend-console.html missing core v18 telemetry"
 
     with open(SITEMAP_PATH, encoding="utf-8") as f:
         sitemap = f.read()
