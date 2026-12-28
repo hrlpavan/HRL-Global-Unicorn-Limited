@@ -560,7 +560,7 @@
       cursor: wait;
     }
 
-    /* Motion Canvas Interactive Architecture Theater */
+    /* Network Topology & Packet Inspection Theater */
     .mc-theater {
       background: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.07);
@@ -579,47 +579,8 @@
     }
     .mc-canvas-wrap canvas {
       width: 100%;
-      height: 310px;
+      height: 320px;
       display: block;
-    }
-    .mc-timeline-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
-    .mc-play-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: var(--apple-text);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .mc-play-btn:hover {
-      background: var(--apple-blue);
-      transform: scale(1.06);
-    }
-    .mc-scrubber {
-      flex: 1;
-      min-width: 180px;
-      accent-color: var(--apple-blue);
-      cursor: pointer;
-    }
-    .mc-timecode {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--apple-muted);
-      min-width: 78px;
-      text-align: right;
     }
 
     /* Alternating Apple Sections */
@@ -955,13 +916,6 @@
         </div>
         <div class="mc-canvas-wrap">
           <canvas id="motionCanvasStage"></canvas>
-        </div>
-        <div class="mc-timeline-bar">
-          <button class="mc-play-btn" id="mcPlayBtn" onclick="toggleMcPlay()" aria-label="Play or pause animation">
-            <svg id="mcPlayIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-          </button>
-          <input type="range" min="0" max="600" value="0" class="mc-scrubber" id="mcScrubber" oninput="scrubMc(this.value)" aria-label="Animation timeline scrubber" />
-          <div class="mc-timecode" id="mcTimecode">0.00s / 6.00s</div>
         </div>
       </div>
 
@@ -1561,27 +1515,12 @@
       }
     }
 
-    /* Motion Canvas Style 60fps Programmatic Keyframe Pipeline */
-    var mcPlaying = true;
-    var mcTime = 0; // 0 to 6.0 seconds
+    /* Precision 60fps Network Topology & Packet Inspection (Zero Timeline Chrome) */
+    var mcTime = 0;
     var mcLastTs = null;
 
-    function toggleMcPlay() {
-      mcPlaying = !mcPlaying;
-      var icon = document.getElementById('mcPlayIcon');
-      icon.innerHTML = mcPlaying
-        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
-        : '<polygon points="6 4 20 12 6 20 6 4"/>';
-      if (mcPlaying) mcLastTs = null;
-    }
-
-    function scrubMc(val) {
-      mcTime = (parseFloat(val) / 600) * 6.0;
-      drawMotionStage(mcTime);
-    }
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function easeInOutQuint(t) {
+      return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
     }
 
     function cubicPt(p0, p1, p2, p3, t) {
@@ -1610,42 +1549,43 @@
       var cw = rect.width;
       var ch = rect.height;
 
-      // Subtle engineering dot matrix
+      // Precision 24px architectural grid
       ctx.clearRect(0, 0, cw, ch);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.055)';
-      for (var gx = 20; gx < cw; gx += 26) {
-        for (var gy = 20; gy < ch; gy += 26) {
-          ctx.beginPath(); ctx.arc(gx, gy, 1, 0, Math.PI * 2); ctx.fill();
-        }
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.025)';
+      ctx.lineWidth = 1;
+      for (var gx = 24; gx < cw; gx += 24) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke();
+      }
+      for (var gy = 24; gy < ch; gy += 24) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke();
       }
 
-      // Network Topology Coordinates
-      var endW = Math.min(148, cw * 0.20);
-      var endH = 44;
-      var leftX = Math.max(18, cw * 0.045);
+      var endW = Math.min(156, cw * 0.21);
+      var endH = 46;
+      var leftX = Math.max(20, cw * 0.045);
       var rightX = cw - leftX - endW;
       var centerX = cw * 0.5;
       var centerY = ch * 0.5;
-      var routerR = Math.min(46, cw * 0.065);
+      var routerR = Math.min(48, cw * 0.068);
 
       var leftNodes = [
-        { y: ch * 0.22, label: 'CLI / IDE', sub: 'stdio / RPC' },
+        { y: ch * 0.21, label: 'CLI / IDE', sub: 'stdio / JSON-RPC' },
         { y: ch * 0.50, label: 'SDK Client', sub: 'HTTP/3 QUIC' },
-        { y: ch * 0.78, label: 'App Runtime', sub: 'IPC Socket' }
+        { y: ch * 0.79, label: 'App Runtime', sub: 'IPC Socket' }
       ];
       var rightNodes = [
-        { y: ch * 0.22, label: 'MCP Server', sub: 'Tool Schema' },
+        { y: ch * 0.21, label: 'MCP Server', sub: 'Tool Schema' },
         { y: ch * 0.50, label: 'Local Store', sub: 'Cache / Diff' },
-        { y: ch * 0.78, label: 'Upstream Host', sub: 'TLS / Egress' }
+        { y: ch * 0.79, label: 'Upstream Host', sub: 'TLS 1.3 Egress' }
       ];
 
       var phase = t < 2 ? 0 : (t < 4 ? 1 : 2);
       var p = (t % 2) / 2;
-      var ep = easeInOutCubic(p);
+      var ep = easeInOutQuint(p);
 
       var badge = document.getElementById('mcPhaseBadge');
       if (phase === 0) {
-        badge.textContent = 'Phase 1 \u00b7 Wire Compression (42 KB \u2192 1.5 KB)';
+        badge.textContent = 'Phase 1 \u00b7 Wire Compression (42.0 KB \u2192 1.5 KB)';
         badge.style.background = 'rgba(0, 113, 227, 0.1)';
         badge.style.color = '#0071e3';
       } else if (phase === 1) {
@@ -1658,39 +1598,44 @@
         badge.style.color = '#16a34a';
       }
 
-      // Draw curved Bezier network links with flowing dashed lines
+      // Draw curved Bezier links with precision port pins & directional arrowheads
       function drawLink(p0, p3, activeColor) {
-        var dx = (p3.x - p0.x) * 0.52;
+        var dx = (p3.x - p0.x) * 0.54;
         var p1 = { x: p0.x + dx, y: p0.y };
         var p2 = { x: p3.x - dx, y: p3.y };
         ctx.save();
-        ctx.strokeStyle = activeColor || 'rgba(0, 0, 0, 0.10)';
-        ctx.lineWidth = activeColor ? 2.2 : 1.5;
-        ctx.setLineDash([5, 5]);
-        ctx.lineDashOffset = -(t * 28);
+        ctx.strokeStyle = activeColor || 'rgba(0, 0, 0, 0.09)';
+        ctx.lineWidth = activeColor ? 2 : 1.25;
+        ctx.setLineDash([4, 4]);
+        ctx.lineDashOffset = -(t * 32);
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
         ctx.stroke();
         ctx.restore();
+
+        // Port pins
+        ctx.fillStyle = activeColor || 'rgba(0, 0, 0, 0.22)';
+        ctx.beginPath(); ctx.arc(p0.x, p0.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(p3.x, p3.y, 2.5, 0, Math.PI * 2); ctx.fill();
         return { p0: p0, p1: p1, p2: p2, p3: p3 };
       }
 
       var inLinks = leftNodes.map(function(n, idx) {
         var isAct = (phase === 0 && idx === 0) || (phase === 1 && idx === 2) || (phase === 2 && idx === 1);
-        var col = isAct ? (phase === 1 ? 'rgba(209,0,45,0.38)' : (phase === 2 ? 'rgba(22,163,74,0.38)' : 'rgba(0,113,227,0.38)')) : null;
-        return drawLink({ x: leftX + endW, y: n.y }, { x: centerX - routerR, y: centerY }, col);
+        var col = isAct ? (phase === 1 ? 'rgba(209,0,45,0.45)' : (phase === 2 ? 'rgba(22,163,74,0.45)' : 'rgba(0,113,227,0.45)')) : null;
+        return drawLink({ x: leftX + endW, y: n.y }, { x: centerX - routerR - 2, y: centerY + (idx - 1) * 14 }, col);
       });
       var outLinks = rightNodes.map(function(n, idx) {
         var isAct = (phase === 0 && idx === 2) || (phase === 2 && idx === 0);
-        var col = isAct ? (phase === 2 ? 'rgba(22,163,74,0.38)' : 'rgba(0,113,227,0.38)') : null;
-        return drawLink({ x: centerX + routerR, y: centerY }, { x: rightX, y: n.y }, col);
+        var col = isAct ? (phase === 2 ? 'rgba(22,163,74,0.45)' : 'rgba(0,113,227,0.45)') : null;
+        return drawLink({ x: centerX + routerR + 2, y: centerY + (idx - 1) * 14 }, { x: rightX, y: n.y }, col);
       });
 
       // Draw Endpoint Nodes
       function drawEndpoint(x, y, title, sub, active, accent) {
         ctx.save();
-        ctx.shadowColor = active ? accent : 'rgba(0,0,0,0.05)';
+        ctx.shadowColor = active ? accent : 'rgba(0,0,0,0.04)';
         ctx.shadowBlur = active ? 16 : 10;
         ctx.shadowOffsetY = 3;
         ctx.fillStyle = '#ffffff';
@@ -1698,7 +1643,7 @@
         ctx.fill();
         ctx.restore();
         ctx.strokeStyle = active ? accent : 'rgba(0,0,0,0.09)';
-        ctx.lineWidth = active ? 1.8 : 1;
+        ctx.lineWidth = active ? 1.6 : 1;
         ctx.stroke();
 
         ctx.textAlign = 'left';
@@ -1707,7 +1652,7 @@
         ctx.font = '600 12px "SF Pro Display", -apple-system, sans-serif';
         ctx.fillText(title, x + 14, y - 7);
         ctx.fillStyle = active ? accent : '#6e6e73';
-        ctx.font = '500 10.5px ui-monospace, Menlo, monospace';
+        ctx.font = '500 10px ui-monospace, Menlo, monospace';
         ctx.fillText(sub, x + 14, y + 9);
       }
 
@@ -1722,27 +1667,27 @@
         drawEndpoint(rightX, n.y, n.label, n.sub, act, acc);
       });
 
-      // Draw Center Network Router Node (Valrend Edge)
+      // Center Router Node (Valrend Edge)
       var routerAccent = phase === 1 ? '#d1002d' : (phase === 2 ? '#16a34a' : '#0071e3');
-      ctx.save();
-      ctx.strokeStyle = routerAccent;
-      ctx.globalAlpha = 0.16 + 0.12 * Math.sin(t * Math.PI * 2);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, routerR + 10, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      var pulsePhase = (t % 2) / 2;
+      if (pulsePhase > 0.35 && pulsePhase < 0.75) {
+        var pr = routerR + (pulsePhase - 0.35) * 45;
+        ctx.save();
+        ctx.strokeStyle = routerAccent;
+        ctx.globalAlpha = Math.max(0, 0.35 * (1 - (pulsePhase - 0.35) / 0.4));
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(centerX, centerY, pr, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
 
       ctx.save();
       ctx.shadowColor = routerAccent;
-      ctx.shadowBlur = 22;
+      ctx.shadowBlur = 20;
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, routerR, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(centerX, centerY, routerR, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
       ctx.strokeStyle = routerAccent;
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2;
       ctx.stroke();
 
       ctx.textAlign = 'center';
@@ -1751,63 +1696,68 @@
       ctx.font = '700 12.5px "SF Pro Display", -apple-system, sans-serif';
       ctx.fillText('VALREND', centerX, centerY - 7);
       ctx.fillStyle = routerAccent;
-      ctx.font = '700 10px ui-monospace, Menlo, monospace';
+      ctx.font = '700 9.5px ui-monospace, Menlo, monospace';
       ctx.fillText(phase === 1 ? 'DROP 1.25ns' : 'L1 PROXY', centerX, centerY + 9);
 
-      // Draw Traveling Signal Packet ON TOP of links
-      var pt, pktCol, pktText, pktR;
+      // Precision Packet Pill along Bezier path
+      var pt, pktCol, pktText, pktAlpha = 1;
       if (phase === 0) {
         if (ep < 0.5) {
           pt = cubicPt(inLinks[0].p0, inLinks[0].p1, inLinks[0].p2, inLinks[0].p3, ep * 2);
-          pktCol = '#6e6e73'; pktText = '42 KB'; pktR = 7.5;
+          pktCol = '#515154'; pktText = '42.0 KB';
         } else {
           pt = cubicPt(outLinks[2].p0, outLinks[2].p1, outLinks[2].p2, outLinks[2].p3, (ep - 0.5) * 2);
-          pktCol = '#0071e3'; pktText = '1.5 KB (-96%)'; pktR = 5.5;
+          pktCol = '#0071e3'; pktText = '1.5 KB · -96%';
         }
       } else if (phase === 1) {
-        var hitT = Math.min(1, p / 0.55);
-        pt = cubicPt(inLinks[2].p0, inLinks[2].p1, inLinks[2].p2, inLinks[2].p3, hitT);
+        var hitT = Math.min(1, p / 0.52);
+        pt = cubicPt(inLinks[2].p0, inLinks[2].p1, inLinks[2].p2, inLinks[2].p3, easeInOutQuint(hitT));
         pktCol = '#d1002d';
-        pktR = p < 0.55 ? 7 : Math.max(0, 7 * (1 - (p - 0.55) / 0.45));
-        pktText = p < 0.55 ? 'Exfil Packet' : 'BLOCKED';
+        pktAlpha = p < 0.52 ? 1 : Math.max(0, 1 - (p - 0.52) / 0.42);
+        pktText = p < 0.52 ? 'EXFIL -32001' : 'DROPPED 1.25ns';
       } else {
         if (ep < 0.5) {
           pt = cubicPt(inLinks[1].p0, inLinks[1].p1, inLinks[1].p2, inLinks[1].p3, ep * 2);
-          pktCol = '#16a34a'; pktText = 'Signed RPC'; pktR = 6;
+          pktCol = '#16a34a'; pktText = 'SIGNED RPC';
         } else {
           pt = cubicPt(outLinks[0].p0, outLinks[0].p1, outLinks[0].p2, outLinks[0].p3, (ep - 0.5) * 2);
-          pktCol = '#16a34a'; pktText = '200 OK'; pktR = 6;
+          pktCol = '#16a34a'; pktText = '200 OK';
         }
       }
 
-      if (pktR > 0.5) {
+      if (pktAlpha > 0.02) {
         ctx.save();
-        ctx.shadowColor = pktCol;
-        ctx.shadowBlur = 12;
+        ctx.globalAlpha = pktAlpha;
+        ctx.font = '700 10px ui-monospace, Menlo, monospace';
+        var tw = ctx.measureText(pktText).width + 16;
+        var th = 22;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.12)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 2;
         ctx.fillStyle = pktCol;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pktR, 0, Math.PI * 2);
+        roundRectPath(ctx, pt.x - tw / 2, pt.y - th / 2, tw, th, 99);
         ctx.fill();
         ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = pktAlpha;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 10px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pktText, pt.x, pt.y + 0.5);
+        ctx.restore();
       }
-      ctx.fillStyle = pktCol;
-      ctx.font = '700 11px ui-monospace, Menlo, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(pktText, pt.x, pt.y - 16);
 
       ctx.restore();
-      document.getElementById('mcTimecode').textContent = t.toFixed(2) + 's / 6.00s';
-      document.getElementById('mcScrubber').value = Math.round((t / 6.0) * 600);
     }
 
     function loopMotion(ts) {
-      if (mcPlaying) {
-        if (mcLastTs !== null) {
-          mcTime = (mcTime + (ts - mcLastTs) / 1000) % 6.0;
-        }
-        mcLastTs = ts;
-        drawMotionStage(mcTime);
+      if (mcLastTs !== null) {
+        mcTime = (mcTime + (ts - mcLastTs) / 1000) % 6.0;
       }
+      mcLastTs = ts;
+      drawMotionStage(mcTime);
       requestAnimationFrame(loopMotion);
     }
     requestAnimationFrame(loopMotion);
