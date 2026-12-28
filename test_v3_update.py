@@ -72,9 +72,17 @@ def main():
         cc = f.read()
     assert cc.count('class="crypto-product-card') == 37, "crypto-console.html should contain 37 product cards"
 
+    assert "valrend-console.html" in html and "id=\"valrend-console\"" in html, "index.html must link to valrend-console.html"
+    with open(os.path.join(BASE_DIR, "valrend-console.html"), encoding="utf-8") as f:
+        vc = f.read()
+    assert not emoji_re.search(vc), "Disallowed emojis found in valrend-console.html"
+    assert vc.count("<section") == vc.count("</section>"), "Unbalanced <section> in valrend-console.html"
+    assert vc.count("<div") == vc.count("</div>"), "Unbalanced <div> in valrend-console.html"
+    assert "v10.1.12" in vc and "18.70 ns" in vc, "valrend-console.html missing core telemetry"
+
     with open(SITEMAP_PATH, encoding="utf-8") as f:
         sitemap = f.read()
-    assert "<lastmod>2026-12-28</lastmod>" in sitemap
+    assert "<lastmod>2026-12-28</lastmod>" in sitemap and "valrend-console.html" in sitemap
 
     print("[PASS] HRL International Version 5.0 rollout verified (structure, symmetry, USD pricing, assets, 124+ repos, 0 emojis).")
 
