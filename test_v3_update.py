@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Minimal runnable integrity check for HRL International Version 4.0 rollout."""
+"""Minimal runnable integrity check for HRL International Version 5.0 rollout."""
 
 import os
 import re
@@ -35,8 +35,8 @@ def main():
         if rel:
             assert os.path.exists(os.path.join(BASE_DIR, rel)), f"Missing local target: {rel}"
 
-    # 4. Symmetrical placing counts & Version 4.0 anchors
-    assert "Version 4.0" in html and "id=\"hardware-silicon\"" in html and "id=\"v3-systems\"" in html
+    # 4. Symmetrical placing counts & Version 5.0 anchors
+    assert "Version 5.0" in html and "id=\"hardware-silicon\"" in html and "id=\"v3-systems\"" in html
     assert html.count('class="directorate-card"') == 16, "directorate-grid should contain 16 cards (4x4)"
     assert html.count('class="crypto-product-card') == 0, "index.html should link to separate crypto-console.html instead of inline cards"
     assert "crypto-console.html" in html, "index.html #crypto-console gateway must link to crypto-console.html"
@@ -64,8 +64,8 @@ def main():
 
     # 7. Updated metrics, connected platforms & sitemap lastmod
     achievements_sec = html.split('id="achievements"')[1].split("</section>")[0]
-    assert "52+" not in achievements_sec and "77+" not in achievements_sec and "101+" in achievements_sec
-    assert "6,149+" in html and "Agensi Store (38 Skills Live)" in html
+    assert "52+" not in achievements_sec and "77+" not in achievements_sec and "101+" not in achievements_sec and "124+" in achievements_sec
+    assert "11,371+" in html and "Agensi Store (38 Skills Live)" in html
     assert "contra.com/hrl_internationalprivat_g5lglh07/work" in html and "fiverr.com/hrlpavan" in html
 
     with open(os.path.join(BASE_DIR, "crypto-console.html"), encoding="utf-8") as f:
@@ -74,9 +74,9 @@ def main():
 
     with open(SITEMAP_PATH, encoding="utf-8") as f:
         sitemap = f.read()
-    assert "<lastmod>2026-12-08</lastmod>" in sitemap
+    assert "<lastmod>2026-12-28</lastmod>" in sitemap
 
-    print("[PASS] HRL International Version 4.0 rollout verified (structure, symmetry, USD pricing, assets, 101+ repos, 0 emojis).")
+    print("[PASS] HRL International Version 5.0 rollout verified (structure, symmetry, USD pricing, assets, 124+ repos, 0 emojis).")
 
 
 if __name__ == "__main__":
